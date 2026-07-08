@@ -89,7 +89,7 @@
                             <a href="#service" class="navbar-link" data-nav-link>Find donor</a>
                         </li>
                         <li>
-                            <a href="#about" class="navbar-link" data-nav-link>About Us</a>
+                            <a href="{% url 'about' %}" class="navbar-link" data-nav-link>About Us</a>
                         </li>
                         <li>
                             <a href="#blog" class="navbar-link" data-nav-link>Blog</a>
@@ -99,11 +99,21 @@
                         </li>
                     </ul>
                 </nav>
-                <a href="{% url 'register' %}" class="btn">Login / Register</a>
-                <button class="nav-toggle-btn" aria-label="Toggle menu" data-nav-toggler>
-          <ion-icon name="menu-sharp" aria-hidden="true" class="menu-icon"></ion-icon>
-          <ion-icon name="close-sharp" aria-hidden="true" class="close-icon"></ion-icon>
-        </button>
+              <a href="{% url 'register' %}"
+style="
+background:linear-gradient(90deg,#2f54eb,#1890ff);
+padding:15px 35px;
+color:white;
+text-decoration:none;
+font-size:20px;
+font-weight:bold;
+border-radius:8px;
+display:inline-block;
+box-shadow:0 8px 20px rgba(0,0,0,.15);
+transition:.3s;">
+LOGIN / REGISTER
+</a>
+            
             </div>
         </div>
     </header>
@@ -214,18 +224,7 @@
                                     <a href="#" class="card-title">Pre Book Blood</a>
                                 </h3>
                                 <p class="card-subtitle">Book Blood For An upcoming Date</p>
-                                <ul class="card-social-list">
-                                    <li>
-                                        <a href="#" class="card-social-link">
-                                            <ion-icon name="logo-facebook"></ion-icon>
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a href="#" class="card-social-link">
-                                            <ion-icon name="logo-instagram"></ion-icon>
-                                        </a>
-                                    </li>
-                                </ul>
+                              
                             </div>
                         </li>
                         <li class="scrollbar-item">
@@ -238,16 +237,7 @@
                                 </h3>
                                 <p class="card-subtitle">Get our ambulance service</p>
                                 <ul class="card-social-list">
-                                    <li>
-                                        <a href="#" class="card-social-link">
-                                            <ion-icon name="logo-facebook"></ion-icon>
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a href="#" class="card-social-link">
-                                            <ion-icon name="logo-instagram"></ion-icon>
-                                        </a>
-                                    </li>
+                                    
                                 </ul>
                             </div>
                         </li>
@@ -260,18 +250,7 @@
                                     <a href="#" class="card-title">Why Donate ?</a>
                                 </h3>
                                 <p class="card-subtitle">Why donate blood ?</p>
-                                <ul class="card-social-list">
-                                    <li>
-                                        <a href="#" class="card-social-link">
-                                            <ion-icon name="logo-facebook"></ion-icon>
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a href="#" class="card-social-link">
-                                            <ion-icon name="logo-instagram"></ion-icon>
-                                        </a>
-                                    </li>
-                                </ul>
+                                
                             </div>
                         </li>
                         <li class="scrollbar-item">
@@ -280,21 +259,10 @@
                                     <img src="{% static 'images/doctor-4.png' %}" width="460" height="500" loading="lazy" alt="CAN YOU DONATE" class="img-cover">
                                 </div>
                                 <h3 class="h3">
-                                    <a href="{% url 'register' %}" class="card-title">Can You Donate ?</a>
+                                    <a href="{% url 'canyoudonate' %}" class="card-title">  Can You Donate?</a>
                                 </h3>
                                 <p class="card-subtitle">Check that can you donate blood</p>
-                                <ul class="card-social-list">
-                                    <li>
-                                        <a href="#" class="card-social-link">
-                                            <ion-icon name="logo-facebook"></ion-icon>
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a href="#" class="card-social-link">
-                                            <ion-icon name="logo-instagram"></ion-icon>
-                                        </a>
-                                    </li>
-                                </ul>
+                               
                             </div>
                         </li>
                     </ul>
@@ -341,25 +309,207 @@
                         </li>
                         <li>
                             <div class="blog-card">
-                                <figure class="card-banner img-holder" style="--width: 1180; --height: 800;">
-                                    <img src="{% static 'images/blog-2.jpg' %}" width="1180" height="800" loading="lazy" alt="Dras accumsan nulla nec lacus ultricies placerat." class="img-cover">
-                                    <div class="card-badge">
-                                        <ion-icon name="calendar-outline"></ion-icon>
-                                        <time class="time" datetime="2026-07-02">2nd July 2026</time>
-                                    </div>
-                                </figure>
-                                <div class="card-content">
-                                    <h3 class="h3">
-                                        <a href="#" class="card-title">Write whatever you want here. Foo foo foo</a>
-                                    </h3>
-                                    <p class="card-text">
-                                        Now hush little baby, don't you cry Everything's gonna be alright Stiffen that upper lip up little lady, I told ya Daddy's here to hold ya through the night I know mommy's not here right now
-                                    </p>
-                                    <a href="#" class="card-link">Read More</a>
-                                </div>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="blog-card">
-                                <figure class="card-banner img-holder" style="--width: 1180; --height: 800;">
-                                    <img src="{% static 'images/blog-3.jpg' %}" width="1180
+                 <figure class="card-banner img-holder" style="--width: 1180; --height: 800;">
+                  <img src="{% static 'images/blog-2.jpg' %}" width="1180" height="800" loading="lazy"
+                    alt="Dras accumsan nulla nec lacus ultricies placerat." class="img-cover">
+                  <div class="card-badge">
+                    <ion-icon name="calendar-outline"></ion-icon>
+                    <time class="time" datetime="2022-03-24">24th March 2022</time>
+                  </div>
+                 </figure>
+                 <div class="card-content">
+                  <h3 class="h3">
+                    <a href="#" class="card-title">Write whatever you want here. Foo foo foo</a>
+                  </h3>
+                  <p class="card-text">
+                    Now hush little baby, don't you cry Everything's gonna be alright Stiffen that upper lip up little lady, I told ya Daddy's here to hold ya through the night I know mommy's not here right now
+                  </p>
+                  <a href="#" class="card-link">Read More</a>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div class="blog-card">
+                <figure class="card-banner img-holder" style="--width: 1180; --height: 800;">
+                  <img src="{% static 'images/blog-3.jpg' %}" width="1180" height="800" loading="lazy"
+                    alt="Seas accumsan nulla nec lacus ultricies placerat." class="img-cover">
+                  <div class="card-badge">
+                    <ion-icon name="calendar-outline"></ion-icon>
+                    <time class="time" datetime="2022-03-24">24th March 2022</time>
+                  </div>
+                </figure>
+                <div class="card-content">
+                  <h3 class="h3">
+                    <a href="#" class="card-title">Write whatever you want here. Wee wee wee</a>
+                  </h3>
+                  <p class="card-text">
+                    Victim of the great machine, in love with everything I see Neon lights surrounding me, I indulge in luxury Everything I do is wrong
+                  </p>
+                  <a href="#" class="card-link">Read More</a>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <center>
+
+        <a href="{% url 'logout' %}"
+style="
+background:#dc3545;
+color:white;
+padding:12px 25px;
+border-radius:8px;
+text-decoration:none;
+font-weight:bold;
+margin-left:15px;
+display:inline-block;
+text-align: center;"
+>
+Logout
+</a>
+</center>
+
+      </section>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-top section">
+      <div class="container">
+        <div class="footer-brand">
+          <a href="#" class="logo">Red Stream</a>
+          <p class="footer-text">
+            We are passionate about connecting blood donors with recipients and bridging the gap in the healthcare industry. 
+            We strive to create a community that fosters empathy, support, and solidarity among individuals who are committed to making a difference.
+          </p>
+          <div class="schedule">
+            <div class="schedule-icon">
+              <ion-icon name="time-outline"></ion-icon>
+            </div>
+            <span class="span">
+              24 X 7:<br>
+              365 Days
+            </span>
+          </div>
+        </div>
+        <ul class="footer-list">
+          <li>
+            <p class="footer-list-title">Other Links</p>
+          </li>
+          <li>
+            <a href="#" class="footer-link">
+              <ion-icon name="add-outline"></ion-icon>
+              <span class="span">Home</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="footer-link">
+              <ion-icon name="add-outline"></ion-icon>
+              <span class="span">Find donor</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="footer-link">
+              <ion-icon name="add-outline"></ion-icon>
+              <span class="span">About us</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="footer-link">
+              <ion-icon name="add-outline"></ion-icon>
+              <span class="span">Blog</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="footer-link">
+              <ion-icon name="add-outline"></ion-icon>
+              <span class="span">Contact</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="footer-link">
+              <ion-icon name="add-outline"></ion-icon>
+              <span class="span">Login / Register</span>
+            </a>
+          </li>
+        </ul>
+        <ul class="footer-list">
+          <li>
+            <p class="footer-list-title">Our Services</p>
+          </li>
+          <li>
+            <a href="#" class="footer-link">
+              <ion-icon name="add-outline"></ion-icon>
+              <span class="span">HOSPITAL</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="footer-link">
+              <ion-icon name="add-outline"></ion-icon>
+              <span class="span">PRIVATE HOSPITALS</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="footer-link">
+              <ion-icon name="add-outline"></ion-icon>
+              <span class="span">SAVEETHA HOSPITALS</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="footer-link">
+              <ion-icon name="add-outline"></ion-icon>
+              <span class="span">SRM GLOBAL HOSPITAL</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="footer-link">
+              <ion-icon name="add-outline"></ion-icon>
+              <span class="span">GH</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="footer-link">
+              <ion-icon name="add-outline"></ion-icon>
+              <span class="span">HOSPITAL</span>
+            </a>
+          </li>
+        </ul>
+        <ul class="footer-list">
+          <li>
+            <p class="footer-list-title">Contact Us</p>
+          </li>
+          <li class="footer-item">
+            <div class="item-icon">
+              <ion-icon name="location-outline"></ion-icon>
+            </div>
+            <a href="https://maps.app.goo.gl/UJLNJQXhG6HvahqZ7">
+            <address class="item-text">
+              SRI RAMACHANDRA MEDICAL COLLEGE,<br>
+              THELLAIYARGRAMAM, CHENNAI, TAMILNADU IN
+            </address>
+          </a>
+          </li>
+          <li class="footer-item">
+            <div class="item-icon">
+              <ion-icon name="call-outline"></ion-icon>
+            </div>
+            <a href="tel:+919514709113" class="footer-link">+91-9514-709-113</a>
+          </li>
+          <li class="footer-item">
+            <div class="item-icon">
+              <ion-icon name="mail-outline"></ion-icon>
+            </div>
+            <a href="mailto:help@example.com" class="footer-link">aegontaregeryan@gmail.com</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p class="copyright">
+          &copy; 2024 All Rights Reserved by Red Stream
+        </p>
+        
+      </div>
+    </div>
+  </footer>
