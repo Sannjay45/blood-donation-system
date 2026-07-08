@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Red Stream</title>
+</head>
+
+<body style="margin:0;font-family:Arial,Helvetica,sans-serif;background:#f5f7fa;">
+
+    <!-- Header -->
+    <header style="background:#b30000;color:white;padding:20px;">
+        <div style="width:90%;margin:auto;display:flex;justify-content:space-between;align-items:center;">
+            <h1 style="margin:0;">🩸 Red Stream</h1>
+
+            <nav>
+                <a href="{% url 'home' %}" style="color:white;text-decoration:none;margin:15px;">Home</a>
+                <a href="{% url 'about' %}" style="color:white;text-decoration:none;margin:15px;">About</a>
+                <a href="{% url 'register' %}" style="color:white;text-decoration:none;margin:15px;">Register</a>
+                <a href="{% url 'contact' %}" style="color:white;text-decoration:none;margin:15px;">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section style="background:#d90429;color:white;text-align:center;padding:80px 20px;">
+        <h1 style="font-size:45px;margin-bottom:20px;">About Red Stream</h1>
+
+        <p style="font-size:20px;max-width:800px;margin:auto;">
+            Connecting blood donors with patients in need. Every donation can save up to three lives.
+        </p>
+    </section>
+
+    <!-- About -->
+    <section style="width:90%;margin:60px auto;display:flex;gap:40px;align-items:center;flex-wrap:wrap;">
+
+        <div style="flex:1;">
+            <img src="https://images.unsplash.com/photo-1615461066841-6116e61058f4?w=700" style="width:100%;border-radius:10px;">
+        </div>
+
+        <div style="flex:1;">
+            <h2 style="color:#b30000;">Who We Are</h2>
+
+            <p style="font-size:18px;line-height:1.8;color:#555;">
+                Red Stream is a Blood Donor Finder platform designed to quickly connect blood donors with patients during emergencies. Our aim is to reduce the time required to find compatible blood donors by providing an easy-to-use online platform.
+            </p>
+
+            <p style="font-size:18px;line-height:1.8;color:#555;">
+                We believe that no life should be lost because of a shortage of blood. By creating a community of voluntary donors, we strive to make blood available whenever and wherever it is needed.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- Mission Vision -->
+
+    <section style="background:white;padding:60px 20px;">
+
+        <div style="display:flex;justify-content:center;gap:30px;flex-wrap:wrap;">
+
+            <div style="width:350px;padding:30px;border-radius:10px;box-shadow:0 5px 15px rgba(0,0,0,.2);text-align:center;">
+
+                <h2 style="color:#d90429;">🎯 Our Mission</h2>
+
+                <p style="color:#666;line-height:1.7;">
+                    To build a reliable platform that connects blood donors with recipients instantly and encourages regular blood donation.
+                </p>
+
+            </div>
+
+            <div style="width:350px;padding:30px;border-radius:10px;box-shadow:0 5px 15px rgba(0,0,0,.2);text-align:center;">
+
+                <h2 style="color:#d90429;">👁 Our Vision</h2>
+
+                <p style="color:#666;line-height:1.7;">
+                    To become India's most trusted blood donor network and ensure that every patient receives blood on time.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Why Choose Us -->
+
+    <section style="padding:70px 20px;background:#f8f9fa;">
+
+        <h1 style="text-align:center;color:#b30000;">Why Choose Red Stream?</h1>
+
+        <div style="display:flex;justify-content:center;gap:25px;flex-wrap:wrap;margin-top:40px;">
+
+            <div style="background:white;width:280px;padding:25px;border-radius:10px;text-align:center;box-shadow:0 5px 15px rgba(0,0,0,.15);">
+
+                <h2>⚡ Fast Search</h2>
+
+                <p>Find nearby blood donors within seconds during emergencies.</p>
+
+            </div>
+
+            <div style="background:white;width:280px;padding:25px;border-radius:10px;text-align:center;box-shadow:0 5px 15px rgba(0,0,0,.15);">
+
+                <h2>🔒 Secure</h2>
+
+                <p>Your donor information is protected and managed securely.</p>
+
+            </div>
+
+            <div style="background:white;width:280px;padding:25px;border-radius:10px;text-align:center;box-shadow:0 5px 15px rgba(0,0,0,.15);">
+
+                <h2>❤️ Save Lives</h2>
+
+                <p>Every registered donor has the power to save multiple lives.</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Statistics -->
+
+    <section style="background:#d90429;color:white;padding:70px;text-align:center;">
+
+        <h1>Our Impact</h1>
+
+        <div style="display:flex;justify-content:center;gap:80px;flex-wrap:wrap;margin-top:40px;">
+
+            <div>
+                <h1 style="font-size:50px;">1000+</h1>
+                <p>Registered Donors</p>
+            </div>
+
+            <div>
+                <h1 style="font-size:50px;">500+</h1>
+                <p>Lives Saved</p>
+            </div>
+
+            <div>
+                <h1 style="font-size:50px;">24/7</h1>
+                <p>Support</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CTA -->
+
+    <section style="padding:70px;text-align:center;background:white;">
+
+        <h1 style="color:#b30000;">Become a Hero Today</h1>
+
+        <p style="font-size:18px;color:#555;">
+            Register as a blood donor and help save someone's life.
+        </p>
+
+        <a href="{% url 'register' %}" style="display:inline-block;margin-top:25px;padding:15px 35px;background:#d90429;color:white;text-decoration:none;border-radius:8px;font-size:18px;">
+Register Now
+</a>
+
+    </section>
+
+    <!-- Footer -->
+
+    <footer style="background:#222;color:white;padding:30px;text-align:center;">
+
+        <h2>Red Stream</h2>
+
+        <p>Connecting Donors. Saving Lives.</p>
+
+        <p>Email : aegontargareyan@gmail.com</p>
+
+        <p>Phone : +91 9514709113</p>
+
+        <p>© 2026 Red Stream. All Rights Reserved.</p>
+
+    </footer>
+
+</body>
+
+</html>
