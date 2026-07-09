@@ -46,6 +46,14 @@
                 popup.remove();
             }, 3000);
         }
+
+    function callAmbulance() {
+    document.getElementById("ambulancePopup").style.display = "block";
+}
+
+    function closePopup() {
+    document.getElementById("ambulancePopup").style.display = "none";
+}
     </script>
 </head>
 
@@ -92,7 +100,7 @@
                             <a href="{% url 'about' %}" class="navbar-link" data-nav-link>About Us</a>
                         </li>
                         <li>
-                            <a href="#blog" class="navbar-link" data-nav-link>Blog</a>
+                            <a href="{% url 'blog' %}" class="navbar-link" data-nav-link>Blog</a>
                         </li>
                         <li>
                             <a href="{% url 'contact' %}" class="navbar-link" data-nav-link>Contact</a>
@@ -129,10 +137,51 @@ LOGIN / REGISTER
                         <p class="hero-text">
                             Our mission is to bridge the gap between blood donors and recipients, providing a seamless and efficient experience for both parties. You can trust us, we provide the best service...
                         </p>
-                        <form action="" class="hero-form" method="POST">
-                            <input type="email" name="email_address" aria-label="email" placeholder="Your Email Address..." required class="email-field">
-                            <button type="submit" class="btn">Get Response Back</button>
-                        </form>
+                        <form onsubmit="showMessage(); return false;" class="hero-form">
+
+    <input type="email"
+           name="email_address"
+           placeholder="Your Email Address..."
+           required
+           class="email-field">
+
+    <button type="submit" class="btn">
+        GET RESPONSE BACK
+    </button>
+
+</form>
+
+<div id="responseMessage"
+     style="
+     display:none;
+     margin-top:20px;
+     background:#d4edda;
+     color:#155724;
+     border:1px solid #c3e6cb;
+     padding:15px;
+     border-radius:8px;
+     text-align:center;
+     font-size:18px;
+     font-weight:bold;">
+     ✅ Thank you! We'll get back to you soon.
+</div>
+
+
+<script>
+function showMessage() {
+    document.getElementById("responseMessage").style.display = "block";
+
+    // Clear the email field
+    document.querySelector('input[name="email_address"]').value = "";
+
+    // Hide the message after 3 seconds
+    setTimeout(function () {
+        document.getElementById("responseMessage").style.display = "none";
+    }, 3000);
+}
+</script>
+
+</form>
                     </div>
                     <figure class="hero-banner">
                         <img src="{% static 'images/hero-banner.png' %}" width="587" height="839" alt="hero banner" class="w-100">
@@ -143,50 +192,34 @@ LOGIN / REGISTER
             <section class="section service" id="service" aria-label="service">
                 <div class="container">
                     <p class="section-subtitle text-center">Find the best Donor For You</p>
-                    <h2 class="h2 section-title text-center">FIND DONOR</h2>
+                    
+    <form action="{% url 'find_donor' %}" method="GET">
 
-                    <form class="donor-form">
-                        <div class="form-group">
-                            <label for="name">Name:</label>
-                            <input type="text" id="name" name="name" required>
-                        </div>
+<label>Name</label>
+<input type="text" name="name">
 
-                        <div class="form-group">
-                            <label for="phone">Phone:</label>
-                            <input type="tel" id="phone" name="phone" required>
-                        </div>
+<label>Phone</label>
+<input type="text" name="phone">
 
-                        <div class="form-group">
-                            <label for="email">Email:</label>
-                            <input type="email" id="email" name="email" required>
-                        </div>
+<label>Email</label>
+<input type="email" name="email">
 
-                        <div class="form-group">
-                            <label for="blood-type">Blood Type:</label>
-                            <select id="blood-type" name="blood-type">
-          <option value="A+">A+</option>
-          <option value="A-">A-</option>
-          <option value="B+">B+</option>
-          <option value="B-">B-</option>
-          <option value="AB+">AB+</option>
-          <option value="AB-">AB-</option>
-          <option value="O+">O+</option>
-          <option value="O-">O-</option>
-        </select>
-                        </div>
+<label>Blood Type</label>
+<select name="blood_type">
+    <option value="A+">A+</option>
+    <option value="A-">A-</option>
+    <option value="B+">B+</option>
+    <option value="B-">B-</option>
+    <option value="AB+">AB+</option>
+    <option value="AB-">AB-</option>
+    <option value="O+">O+</option>
+    <option value="O-">O-</option>
+</select>
 
-                        <div class="form-group">
-                            <label for="city">City:</label>
-                            <input type="text" id="city" name="city" required>
-                        </div>
+<button type="submit" class="btn">Find Donor</button>
 
-                        <div class="form-group">
-                            <label for="state">State:</label>
-                            <input type="text" id="state" name="state" required>
-                        </div>
-
-                        <button type="submit" class="btn">Find Donor</button>
-                    </form>
+</form>
+                
                 </div>
             </section>
 
@@ -221,7 +254,7 @@ LOGIN / REGISTER
                                     <img src="{% static 'images/doctor-1.png' %}" width="460" height="500" loading="lazy" alt="PREBOOK" class="img-cover">
                                 </div>
                                 <h3 class="h3">
-                                    <a href="#" class="card-title">Pre Book Blood</a>
+                                    <a href="{% url 'prebook_blood' %}" class="card-title">Pre Book Blood</a>
                                 </h3>
                                 <p class="card-subtitle">Book Blood For An upcoming Date</p>
                               
@@ -233,7 +266,7 @@ LOGIN / REGISTER
                                     <img src="{% static 'images/doctor-2.png' %}" width="460" height="500" loading="lazy" alt="AMBULANCE" class="img-cover">
                                 </div>
                                 <h3 class="h3">
-                                    <a href="#" class="card-title">Call Ambulance</a>
+                                    <a href="#" class="card-title" onclick="callAmbulance()">Call Ambulance</a>
                                 </h3>
                                 <p class="card-subtitle">Get our ambulance service</p>
                                 <ul class="card-social-list">
@@ -247,7 +280,7 @@ LOGIN / REGISTER
                                     <img src="{% static 'images/doctor-3.png' %}" width="460" height="500" loading="lazy" alt="WHY DONATE ?" class="img-cover">
                                 </div>
                                 <h3 class="h3">
-                                    <a href="#" class="card-title">Why Donate ?</a>
+                                    <a href="{% url 'whydonate' %}" class="card-title">Why Donate ?</a>
                                 </h3>
                                 <p class="card-subtitle">Why donate blood ?</p>
                                 
@@ -268,6 +301,37 @@ LOGIN / REGISTER
                     </ul>
                 </div>
             </section>
+            <div id="ambulancePopup" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6);">
+
+    <div style="background:white; width:350px; margin:150px auto; padding:25px; border-radius:10px; text-align:center;">
+
+        <h2 style="color:red;">🚑 Call Ambulance</h2>
+
+        <p style="font-size:18px;">
+            Emergency Number
+        </p>
+
+        <h1 style="color:#0d6efd;">108</h1>
+
+        <p>Private Ambulance Service</p>
+
+        <p><b>+91 94446 60191</b></p>
+
+        <a href="tel:108"
+           style="background:red;color:white;padding:12px 25px;text-decoration:none;border-radius:5px;">
+            Call Now
+        </a>
+
+        <br><br>
+
+        <button onclick="closePopup()"
+                style="padding:12px 25px;border:none;background:#0d6efd;color:white;border-radius:5px;cursor:pointer;">
+            Close
+        </button>
+
+    </div>
+
+</div>
 
             <section class="section cta" aria-label="cta">
                 <div class="container">
@@ -277,7 +341,7 @@ LOGIN / REGISTER
                     <div class="cta-content">
                         <p class="section-subtitle">Give Blood Directly To Us</p>
                         <h2 class="h2 section-title">We Are open And Welcoming Donors</h2>
-                        <a href="#" class="btn">Book schedule</a>
+                        <a href="{% url 'book_schedule' %}" class="btn">BOOK SCHEDULE</a>
                     </div>
                 </div>
             </section>
@@ -298,12 +362,12 @@ LOGIN / REGISTER
                                 </figure>
                                 <div class="card-content">
                                     <h3 class="h3">
-                                        <a href="#" class="card-title">Write whatever you want here. Blah Blah Blah</a>
+                                        <a href="#" class="card-title">Every Drop Counts: Save a Life Today</a>
                                     </h3>
                                     <p class="card-text">
-                                        When it spins, when it swirls When it whirls, when it twirls Two little beautiful girls Lookin' puzzled, in a daze I know it's confusing you
+                                       A single blood donation can save up to three lives. Healthy individuals can donate blood every few months and become heroes to patients fighting accidents, surgeries, cancer, and other medical emergencies.
                                     </p>
-                                    <a href="#" class="card-link">Read More</a>
+                                    
                                 </div>
                             </div>
                         </li>
@@ -314,17 +378,17 @@ LOGIN / REGISTER
                     alt="Dras accumsan nulla nec lacus ultricies placerat." class="img-cover">
                   <div class="card-badge">
                     <ion-icon name="calendar-outline"></ion-icon>
-                    <time class="time" datetime="2022-03-24">24th March 2022</time>
+                    <time class="time" datetime="2022-03-24">24th August 2026</time>
                   </div>
                  </figure>
                  <div class="card-content">
                   <h3 class="h3">
-                    <a href="#" class="card-title">Write whatever you want here. Foo foo foo</a>
+                    <a href="#" class="card-title">Common Myths About Blood Donation</a>
                   </h3>
                   <p class="card-text">
-                    Now hush little baby, don't you cry Everything's gonna be alright Stiffen that upper lip up little lady, I told ya Daddy's here to hold ya through the night I know mommy's not here right now
+                    Many people avoid donating blood because of common myths. Blood donation is safe, takes only a few minutes, and your body naturally replaces the donated blood within a short period.
                   </p>
-                  <a href="#" class="card-link">Read More</a>
+                  
                 </div>
               </div>
             </li>
@@ -335,17 +399,16 @@ LOGIN / REGISTER
                     alt="Seas accumsan nulla nec lacus ultricies placerat." class="img-cover">
                   <div class="card-badge">
                     <ion-icon name="calendar-outline"></ion-icon>
-                    <time class="time" datetime="2022-03-24">24th March 2022</time>
+                    <time class="time" datetime="2022-03-24">24th August 2026</time>
                   </div>
                 </figure>
                 <div class="card-content">
                   <h3 class="h3">
-                    <a href="#" class="card-title">Write whatever you want here. Wee wee wee</a>
+                    <a href="#" class="card-title">Join Red Stream and Be a Lifesaver</a>
                   </h3>
                   <p class="card-text">
-                    Victim of the great machine, in love with everything I see Neon lights surrounding me, I indulge in luxury Everything I do is wrong
+                    Register as a blood donor and help patients find compatible blood quickly during emergencies. Your simple act of kindness can make the difference between life and death.
                   </p>
-                  <a href="#" class="card-link">Read More</a>
                 </div>
               </div>
             </li>
@@ -409,25 +472,25 @@ Logout
             </a>
           </li>
           <li>
-            <a href="#" class="footer-link">
+            <a href="{% url 'about' %}" class="footer-link">
               <ion-icon name="add-outline"></ion-icon>
               <span class="span">About us</span>
             </a>
           </li>
           <li>
-            <a href="#" class="footer-link">
+            <a href="{% url 'whydonate' %}" class="footer-link">
               <ion-icon name="add-outline"></ion-icon>
-              <span class="span">Blog</span>
+              <span class="span">Why Donate</span>
             </a>
           </li>
           <li>
-            <a href="#" class="footer-link">
+            <a href="{% url 'contact' %}" class="footer-link">
               <ion-icon name="add-outline"></ion-icon>
               <span class="span">Contact</span>
             </a>
           </li>
           <li>
-            <a href="#" class="footer-link">
+            <a href="{% url 'login' %}" class="footer-link">
               <ion-icon name="add-outline"></ion-icon>
               <span class="span">Login / Register</span>
             </a>
@@ -444,7 +507,7 @@ Logout
             </a>
           </li>
           <li>
-            <a href="#" class="footer-link">
+            <a href="https://www.google.com/url?url=https%3A%2F%2Fwww.sriramachandramedicalcentre.com%2F&sa=t&rct=j&source=maps&usg=AOvVaw09L4aPwp4JJ5Z9MfKezoxd&ved=1i%3A20%2Ct%3A27944%2Ce%3A14%2Cp%3AtadPavKxLpGgnesPiOym2Qw%3A197" class="footer-link">
               <ion-icon name="add-outline"></ion-icon>
               <span class="span">PRIVATE HOSPITALS</span>
             </a>

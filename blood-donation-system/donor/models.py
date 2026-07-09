@@ -23,3 +23,17 @@ class Donor(models.Model):
 
     class Meta:
         db_table = 'donors'
+
+        
+class BloodBooking(models.Model):
+    booking_id = models.AutoField(primary_key=True)
+    patient_name = models.CharField(max_length=100)
+    phone = models.CharField(max_length=15)
+    email = models.EmailField()
+    blood_type = models.CharField(max_length=3)
+    units = models.IntegerField()
+    hospital = models.CharField(max_length=100)
+    booking_date = models.DateField()
+
+    class Meta:
+        db_table = "blood_booking"

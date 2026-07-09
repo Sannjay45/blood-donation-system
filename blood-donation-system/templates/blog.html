@@ -1,0 +1,160 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Red Stream | Blog</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+background:#f7f9fc;
+}
+
+header{
+background:#102a63;
+padding:18px;
+text-align:center;
+}
+
+header h1{
+color:white;
+}
+
+.container{
+width:90%;
+margin:50px auto;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:30px;
+}
+
+.card{
+background:#fff;
+border-radius:10px;
+overflow:hidden;
+box-shadow:0 5px 15px rgba(0,0,0,.15);
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+.card img{
+width:100%;
+height:240px;
+object-fit:cover;
+}
+
+.content{
+padding:20px;
+}
+
+.content h2{
+color:#102a63;
+margin-bottom:15px;
+}
+
+.content p{
+color:#555;
+line-height:28px;
+margin-bottom:20px;
+}
+
+.read{
+text-decoration:none;
+background:#0d6efd;
+color:white;
+padding:10px 20px;
+border-radius:5px;
+}
+
+.read:hover{
+background:#0b5ed7;
+}
+
+.back{
+display:block;
+width:200px;
+margin:40px auto;
+padding:12px;
+text-align:center;
+background:#dc3545;
+color:white;
+text-decoration:none;
+border-radius:6px;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+<h1>Latest Blogs & News</h1>
+</header>
+
+<div class="container">
+
+<div class="card">
+<img src="{% static 'images/blog-1.jpg' %}">
+<div class="content">
+<h2>Why Blood Donation Matters</h2>
+
+<p>
+One blood donation can save up to three lives. Blood is needed every day for surgeries,
+accident victims, cancer patients, and mothers during childbirth. Becoming a donor is
+one of the easiest ways to make a lasting impact.
+</p>
+
+<a href="#" class="read">Read More</a>
+
+</div>
+</div>
+
+<div class="card">
+<img src="{% static 'images/blog-2.jpg' %}">
+<div class="content">
+<h2>Who Can Donate Blood?</h2>
+
+<p>
+Healthy individuals aged 18 to 65 years with sufficient body weight and normal
+hemoglobin levels are generally eligible to donate blood. Always consult your nearest
+blood bank for complete eligibility criteria.
+</p>
+
+<a href="#" class="read">Read More</a>
+
+</div>
+</div>
+
+<div class="card">
+<img src="{% static 'images/blog-3.jpg' %}">
+<div class="content">
+<h2>Benefits of Blood Donation</h2>
+
+<p>
+Blood donation not only helps others but also provides a free mini health screening,
+improves blood circulation, and gives donors the satisfaction of saving lives within
+their community.
+</p>
+
+<a href="#" class="read">Read More</a>
+
+</div>
+</div>
+
+</div>
+
+<a href="{% url 'home' %}" class="back">← Back to Home</a>
+
+</body>
+</html>

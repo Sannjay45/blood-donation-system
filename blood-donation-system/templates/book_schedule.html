@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Donation Schedule</title>
+
+    <style>
+
+        body{
+            font-family:Arial;
+            background:#f5f7ff;
+        }
+
+        .container{
+            width:600px;
+            margin:40px auto;
+            background:white;
+            padding:30px;
+            border-radius:10px;
+            box-shadow:0 0 15px lightgray;
+        }
+
+        h1{
+            text-align:center;
+            color:#0b2c6b;
+            margin-bottom:25px;
+        }
+
+        label{
+            font-weight:bold;
+            display:block;
+            margin-top:15px;
+        }
+
+        input,select{
+            width:100%;
+            padding:12px;
+            margin-top:5px;
+            border:1px solid #ccc;
+            border-radius:5px;
+        }
+
+        button{
+            width:100%;
+            margin-top:25px;
+            padding:14px;
+            border:none;
+            color:white;
+            font-size:18px;
+            border-radius:6px;
+            background:linear-gradient(to right,#1e9df0,#4169e1);
+            cursor:pointer;
+        }
+
+        .msg{
+            background:#d4edda;
+            color:green;
+            padding:12px;
+            margin-bottom:15px;
+            border-radius:5px;
+            text-align:center;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Book Donation Schedule</h1>
+
+{% if messages %}
+{% for message in messages %}
+<div class="msg">
+{{ message }}
+</div>
+{% endfor %}
+{% endif %}
+
+<form method="POST">
+
+{% csrf_token %}
+
+<label>Name</label>
+<input type="text" name="name" required>
+
+<label>Phone</label>
+<input type="text" name="phone" required>
+
+<label>Email</label>
+<input type="email" name="email" required>
+
+<label>Blood Group</label>
+
+<select name="blood_type" required>
+<option>A+</option>
+<option>A-</option>
+<option>B+</option>
+<option>B-</option>
+<option>AB+</option>
+<option>AB-</option>
+<option>O+</option>
+<option>O-</option>
+</select>
+
+<label>City</label>
+<input type="text" name="city" required>
+
+<label>State</label>
+<input type="text" name="state" required>
+
+<button type="submit">Schedule Donation</button>
+
+<br>
+<center>
+<a href="{% url 'home' %}" style="
+    display:inline-block;
+    background:#2b7cff;
+    color:white;
+    text-decoration:none;
+    padding:12px 30px;
+    border-radius:8px;
+    font-size:18px;
+    font-weight:bold;
+    margin-top:20px;">
+    Back to Home
+</a>
+</center>
+
+</form>
+
+</div>
+
+</body>
+</html>
