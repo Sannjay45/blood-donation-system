@@ -1,3 +1,4 @@
+from django.http import JsonResponse
 from django.shortcuts import render, redirect
 from django.contrib import messages
 from .models import User
@@ -125,3 +126,204 @@ def book_schedule(request):
         return redirect("book_schedule")
 
     return render(request, "book_schedule.html")
+
+from django.http import JsonResponse
+from .models import Donor
+
+from django.http import JsonResponse
+from .models import Donor
+
+def donor_api(request):
+    donors = Donor.objects.all()
+
+    data = []
+
+    for donor in donors:
+        data.append({
+            "id": donor.donor_id,
+            "name": donor.name,
+            "phone": donor.phone,
+            "email": donor.email,
+            "blood_type": donor.blood_type,
+            "city": donor.city,
+            "state": donor.state,
+            "created_at": donor.created_at.strftime("%Y-%m-%d %H:%M:%S"),
+        })
+
+    return JsonResponse(data, safe=False)
+
+
+from django.http import JsonResponse
+from django.views.decorators.csrf import csrf_exempt
+import json
+from .models import User
+
+@csrf_exempt
+def login_api(request):
+
+    if request.method == "POST":
+
+        data = json.loads(request.body)
+
+        email = data.get("email")
+        password = data.get("password")
+
+
+        user = User.objects.filter(
+            email=email,
+            password=password
+        ).first()
+
+
+        if user:
+
+            return JsonResponse({
+                "status": "success",
+                "message": "Login Successful",
+                "username": user.full_name
+            })
+
+
+        return JsonResponse({
+            "status": "failed",
+            "message": "Invalid Email or Password"
+        })
+
+
+    return JsonResponse({
+        "message": "Only POST Allowed"
+    })
+
+from django.views.decorators.csrf import csrf_exempt
+import json
+
+@csrf_exempt
+def register_api(request):
+    if request.method == "POST":
+        data = json.loads(request.body)
+
+        User.objects.create(
+            full_name=data["full_name"],
+            phone=data["phone"],
+            email=data["email"],
+            password=data["password"]
+        )
+
+        return JsonResponse({
+            "status": "success",
+            "message": "Registration Successful"
+        })
+
+    return JsonResponse({"message": "Only POST Allowed"})
+
+
+from django.views.decorators.csrf import csrf_exempt
+import json
+
+@csrf_exempt
+def donate_api(request):
+    if request.method == "POST":
+        data = json.loads(request.body)
+
+        Donor.objects.create(
+            name=data["name"],
+            phone=data["phone"],
+            email=data["email"],
+            blood_type=data["blood_type"],
+            city=data["city"],
+            state=data["state"]
+        )
+
+        return JsonResponse({
+            "status": "success",
+            "message": "Thank you for donating!"
+        })
+
+    return JsonResponse({
+        "status": "failed",
+        "message": "POST only"
+    })
+
+
+from django.views.decorators.csrf import csrf_exempt
+import json
+from django.http import JsonResponse
+from .models import BloodBooking
+from django.http import JsonResponse
+from .models import Donor
+
+def donor_api(request):
+    blood_type = request.GET.get("blood_type", "").strip().upper()
+
+    if blood_type:
+        donors = Donor.objects.filter(blood_type__iexact=blood_type)
+    else:
+        donors = Donor.objects.none()   # Return no donors if no blood group entered
+
+    data = []
+
+    for donor in donors:
+        data.append({
+            "id": donor.donor_id,
+            "name": donor.name,
+            "phone": donor.phone,
+            "email": donor.email,
+            "blood_type": donor.blood_type,
+            "city": donor.city,
+            "state": donor.state,
+        })
+
+    return JsonResponse(data, safe=False)
+
+
+from django.views.decorators.csrf import csrf_exempt
+from django.http import JsonResponse
+import json
+from .models import BloodBooking
+
+@csrf_exempt
+@csrf_exempt
+def bookblood_api(request):
+    if request.method == "POST":
+        data = json.loads(request.body)
+
+        booking = BloodBooking.objects.create(
+            patient_name=data["patient_name"],
+            phone=data["phone"],
+            email=data["email"],
+            blood_type=data["blood_type"],
+            units=data["units"],
+            hospital=data["hospital"],
+            booking_date=data["booking_date"],
+        )
+
+        print("Saved Booking:", booking.booking_id)
+
+        return JsonResponse({
+            "status": "success",
+            "message": "Blood Booked Successfully"
+        })
+
+    return JsonResponse({
+        "status": "failed",
+        "message": "POST only"
+    })
+
+def bookings_api(request):
+    bookings = BloodBooking.objects.all()
+
+    data = []
+
+    for booking in bookings:
+        data.append({
+            "id": booking.booking_id,
+            "patient_name": booking.patient_name,
+            "phone": booking.phone,
+            "email": booking.email,
+            "blood_type": booking.blood_type,
+            "units": booking.units,
+            "hospital": booking.hospital,
+            "booking_date": str(booking.booking_date),
+        })
+
+    return JsonResponse(data, safe=False)

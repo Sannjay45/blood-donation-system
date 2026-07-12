@@ -1,0 +1,371 @@
+/* ===== Global Styling ===== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", "Segoe UI", sans-serif;
+}
+
+body {
+  background: #f8f9fc;
+  color: #333;
+}
+
+
+/* ===== Navbar ===== */
+
+.navbar {
+  background: linear-gradient(90deg, #b71c1c, #e53935);
+  padding: 18px 40px;
+  display: flex;
+  justify-content: center;
+  gap: 35px;
+  align-items: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+.navbar a:hover {
+  color: #ffe0e0;
+  transform: translateY(-2px);
+}
+
+
+/* ===== Home Page ===== */
+
+.hero {
+  min-height: 90vh;
+  text-align: center;
+  padding-top: 100px;
+  background:
+  linear-gradient(
+    rgba(255,255,255,0.9),
+    rgba(255,255,255,0.9)
+  );
+}
+
+
+.hero h1:first-child {
+  color: #d32f2f;
+  font-size: 35px;
+  margin-bottom: 30px;
+}
+
+
+.hero h3 {
+  color: #2563eb;
+  letter-spacing: 2px;
+  font-size: 18px;
+}
+
+
+.hero h1 {
+  color: #001b5e;
+  font-size: 60px;
+  margin: 20px;
+}
+
+
+.hero p {
+  width: 600px;
+  max-width: 90%;
+  margin: auto;
+  color: #555;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+
+.hero button {
+  margin-top: 30px;
+  padding: 14px 35px;
+  background: #d32f2f;
+  color:white;
+  border:none;
+  border-radius:30px;
+  font-size:16px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+
+.hero button:hover {
+  background:#b71c1c;
+  transform:scale(1.05);
+}
+
+
+
+/* ===== Common Form Design ===== */
+
+.login-container,
+.register-container,
+.donate-container,
+.book-blood-container {
+
+  width:420px;
+  max-width:90%;
+  margin:50px auto;
+  background:white;
+  padding:35px;
+  border-radius:15px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.12);
+
+}
+
+
+.login-container h2,
+.register-container h2,
+.donate-container h2,
+.book-blood-container h2 {
+
+  text-align:center;
+  color:#d32f2f;
+  margin-bottom:25px;
+
+}
+
+
+
+input,
+select {
+
+ width:100%;
+ padding:13px;
+ margin-bottom:15px;
+ border:1px solid #ddd;
+ border-radius:8px;
+ font-size:15px;
+ outline:none;
+
+}
+
+
+input:focus,
+select:focus {
+
+ border-color:#d32f2f;
+ box-shadow:0 0 5px rgba(211,47,47,.3);
+
+}
+
+
+
+button {
+
+ padding:12px 25px;
+ border:none;
+ border-radius:8px;
+ cursor:pointer;
+ font-weight:600;
+
+}
+
+
+.login-container form button,
+.register-container form button,
+.donate-container form button,
+.book-blood-container form button {
+
+ width:100%;
+ background:#d32f2f;
+ color:white;
+ transition:.3s;
+
+}
+
+
+.login-container form button:hover,
+.register-container form button:hover,
+.donate-container form button:hover,
+.book-blood-container form button:hover {
+
+ background:#b71c1c;
+
+}
+
+
+
+/* ===== Find Donor ===== */
+
+.find-donor-container {
+
+ width:90%;
+ max-width:1100px;
+ margin:50px auto;
+ text-align:center;
+
+}
+
+
+.find-donor-container h1 {
+
+ color:#d32f2f;
+ margin-bottom:30px;
+
+}
+
+
+.search-box {
+
+ margin-bottom:40px;
+
+}
+
+
+.search-box button {
+
+ background:#d32f2f;
+ color:white;
+}
+
+
+.search-box button:hover {
+
+ background:#b71c1c;
+
+}
+
+
+
+/* ===== Tables ===== */
+
+.donor-table,
+.donor-list-table,
+.bookings-table {
+
+ width:100%;
+ border-collapse:collapse;
+ margin-top:30px;
+ background:white;
+ box-shadow:0 8px 20px rgba(0,0,0,.1);
+
+}
+
+
+
+.donor-table th,
+.donor-list-table th,
+.bookings-table th {
+
+ background:#d32f2f;
+ color:white;
+ padding:15px;
+
+}
+
+
+
+.donor-table td,
+.donor-list-table td,
+.bookings-table td {
+
+ padding:14px;
+ border-bottom:1px solid #ddd;
+ text-align:center;
+
+}
+
+
+.donor-table tr:hover,
+.donor-list-table tr:hover,
+.bookings-table tr:hover {
+
+ background:#fff3f3;
+
+}
+
+
+
+/* ===== Donor List ===== */
+
+
+.donor-list-container {
+
+ padding:40px;
+
+}
+
+
+.donor-list-container h1 {
+
+ text-align:center;
+ color:#d32f2f;
+ margin-bottom:30px;
+
+}
+
+
+
+/* ===== Bookings ===== */
+
+
+.bookings-container {
+
+ padding:40px;
+
+}
+
+
+.bookings-title {
+
+ text-align:center;
+ color:#d32f2f;
+}
+
+
+
+/* ===== Register/Login Link Buttons ===== */
+
+p button {
+
+ margin-left:10px;
+ background:#1976d2;
+ color:white;
+
+}
+
+
+p button:hover {
+
+ background:#0d47a1;
+
+}
+
+
+
+/* ===== Responsive Design ===== */
+
+@media(max-width:700px){
+
+.navbar{
+
+ flex-direction:column;
+ gap:15px;
+
+}
+
+
+.hero h1{
+
+ font-size:40px;
+
+}
+
+
+.hero p{
+
+ width:90%;
+
+}
+
+
+}
