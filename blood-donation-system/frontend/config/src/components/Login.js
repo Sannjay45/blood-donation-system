@@ -10,56 +10,37 @@ function Login() {
 
 
   const handleSubmit = async (e) => {
-
     e.preventDefault();
 
+    try {
+      const response = await fetch("http://127.0.0.1:8000/api/login/", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          email,
+          password,
+        }),
+      });
 
-    const response = await fetch("http://127.0.0.1:8000/api/login/", {
+      const data = await response.json();
+      console.log(data);
 
-      method: "POST",
-
-      headers: {
-        "Content-Type": "application/json",
-      },
-
-      body: JSON.stringify({
-        email,
-        password,
-      }),
-
-    });
-
-
-    const data = await response.json();
-
-
-    console.log(data);   // check backend response here
-
-
-    if (data.status === "success") {
-
-
-      alert("Login Successful!");
-
-
-      // Save username
-      localStorage.setItem(
-        "username",
-        data.username || data.full_name
-      );
-
-
-      navigate("/home");
-
-
-    } else {
-
-
-      alert("Invalid Gmail or Password. Please try again.");
-
-
+      if (data.status === "success") {
+        alert("Login Successful!");
+        localStorage.setItem(
+          "username",
+          data.username || data.full_name
+        );
+        navigate("/home");
+      } else {
+        alert(data.message || "Invalid Gmail or Password. Please try again.");
+      }
+    } catch (error) {
+      console.error("Login error:", error);
+      alert("Unable to reach the server. Please verify your Django server is running on http://127.0.0.1:8000.");
     }
-
   };
 
 

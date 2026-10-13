@@ -11,44 +11,36 @@ function DonateBlood() {
 
 
   const handleSubmit = async (e) => {
-
     e.preventDefault();
 
+    try {
+      const response = await fetch("http://127.0.0.1:8000/api/donate/", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name,
+          phone,
+          email,
+          blood_type,
+          city,
+          state,
+        }),
+      });
 
-    const response = await fetch("http://127.0.0.1:8000/api/donate/", {
+      const data = await response.json();
 
-      method: "POST",
-
-      headers: {
-        "Content-Type": "application/json",
-      },
-
-      body: JSON.stringify({
-        name,
-        phone,
-        email,
-        blood_type,
-        city,
-        state,
-      }),
-
-    });
-
-
-    const data = await response.json();
-
-
-    if (data.status === "success") {
-
-      alert("Thank you for donating!");
-      window.location.href = "/finddonor";
-
-    } else {
-
-      alert(data.message);
-
+      if (data.status === "success") {
+        alert("Thank you for donating!");
+        window.location.href = "/finddonor";
+      } else {
+        alert(data.message || "Donation failed");
+      }
+    } catch (error) {
+      console.error("Donation error:", error);
+      alert("Unable to reach the server. Please verify your Django server is running on http://127.0.0.1:8000.");
     }
-
   };
 
 

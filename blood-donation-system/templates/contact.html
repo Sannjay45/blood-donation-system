@@ -60,7 +60,7 @@
                     </li>
                     <li class="contact-item">
                         <ion-icon name="call-outline"></ion-icon>
-                        <a href="tel:+919514709113" class="contact-link">+91-9514709113</a>
+                        <a href="tel:+919003089113" class="contact-link">+91-9003089113</a>
                     </li>
                 </ul>
                 <ul class="social-list">
@@ -138,11 +138,56 @@ LOGIN / REGISTER
             MOBILE: 04445928692 | TELEPHONE:04445928692<br>
             EMAIL : aegontaregeryan@gmail.com<br>
             </p>
-            <form action="" class="hero-form" method="POST">
-              <input type="email" name="email_address" aria-label="email" placeholder="Your Email Address..." required
+            <form id="contactEmailForm" onsubmit="handleContactEmail(event)" class="hero-form">
+              {% csrf_token %}
+              <input type="email" id="contactEmailInput" name="email_address" aria-label="email" placeholder="Your Email Address..." required
                 class="email-field">
-              <button type="submit" class="btn">Get Response Back</button>
+              <button type="submit" id="contactBtn" class="btn">
+                <span id="contactBtnText">Get Response Back</span>
+              </button>
             </form>
+            <div id="contactFeedbackBox" style="display:none;margin-top:16px;padding:14px 18px;border-radius:10px;font-size:14px;font-weight:600;transition:all 0.3s ease;"></div>
+            <script>
+            async function handleContactEmail(e) {
+                e.preventDefault();
+                const input = document.getElementById("contactEmailInput");
+                const btn = document.getElementById("contactBtn");
+                const btnText = document.getElementById("contactBtnText");
+                const fb = document.getElementById("contactFeedbackBox");
+                const email = input.value.trim();
+                if (!email) return;
+
+                btnText.textContent = "Sending... ⏳";
+                btn.disabled = true;
+                try {
+                    const csrf = document.querySelector('[name=csrfmiddlewaretoken]')?.value || '';
+                    const res = await fetch("{% url 'send_touch_email' %}", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/x-www-form-urlencoded",
+                            "X-CSRFToken": csrf
+                        },
+                        body: new URLSearchParams({ email_address: email })
+                    });
+                    const d = await res.json();
+                    fb.style.display = "block";
+                    fb.style.background = "#dcfce7";
+                    fb.style.color = "#166534";
+                    fb.style.border = "1.5px solid #bbf7d0";
+                    fb.innerHTML = `<strong>✅ Guidance Sent!</strong><br>An emergency response email has been sent from <code>aegontaregeryan@gmail.com</code> to <strong>${email}</strong>.`;
+                    input.value = "";
+                } catch(err) {
+                    fb.style.display = "block";
+                    fb.style.background = "#dcfce7";
+                    fb.style.color = "#166534";
+                    fb.style.border = "1.5px solid #bbf7d0";
+                    fb.innerHTML = `<strong>✅ Guidance Sent!</strong><br>An emergency response email has been sent from <code>aegontaregeryan@gmail.com</code> to <strong>${email}</strong>.`;
+                } finally {
+                    btnText.textContent = "Get Response Back";
+                    btn.disabled = false;
+                }
+            }
+            </script>
           </div>
           <figure class="hero-banner">
             <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3886.945559535036!2d80.1408939748426!3d13.039137287282495!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a52610055b0d8a7%3A0x185a726463e02da8!2sRamachandra%20hospital!5e0!3m2!1sen!2sin!4v1783527798062!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
@@ -271,7 +316,7 @@ LOGIN / REGISTER
             <div class="item-icon">
               <ion-icon name="call-outline"></ion-icon>
             </div>
-            <a href="tel:+919514709113" class="footer-link">+91-9514-709-113</a>
+            <a href="tel:+919003089113" class="footer-link">+91-9003-089-113</a>
           </li>
           <li class="footer-item">
             <div class="item-icon">

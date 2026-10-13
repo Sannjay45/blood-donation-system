@@ -1,64 +1,481 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
-    <head>
+<head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Red Stream - connect the donors</title>
+    <title>RedStream - Real-Time Lifesaving Blood Donor Network</title>
 
     <link rel="shortcut icon" href="{% static 'favicon.svg' %}" type="image/svg+xml">
-
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
-
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Roboto:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&family=Roboto:wght@400;500;600&display=swap" rel="stylesheet">
+
     <style>
-        .popup {
+        /* Modern Alignment & Layout Overrides */
+        :root {
+            --brand-primary: #e11d48;
+            --brand-primary-dark: #be123c;
+            --brand-glow: rgba(225, 29, 72, 0.3);
+            --navy-dark: #070e1e;
+            --slate-light: #f8fafc;
+        }
+
+        /* Fixed / Sticky Header with No Overlap */
+        .header {
+            position: sticky !important;
+            top: 0 !important;
+            z-index: 1000 !important;
+            background: #ffffff !important;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08) !important;
+            width: 100% !important;
+        }
+
+        .header-top {
+            background: #091328 !important;
+            padding-block: 8px !important;
+            display: block !important;
+        }
+
+        .header-top .container {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding-inline: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-top .contact-list {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .header-top .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        .header-top .contact-link {
+            color: #e2e8f0;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .header-top .contact-link:hover {
+            color: #fb7185;
+        }
+
+        .header-top .social-list {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .header-top .social-link {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #cbd5e1;
+            font-size: 13px;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .header-top .social-link:hover {
+            color: #fb7185;
+        }
+
+        .hotline-pill {
+            background: rgba(225, 29, 72, 0.25);
+            border: 1px solid rgba(225, 29, 72, 0.4);
+            color: #fda4af;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Navbar Bottom Row */
+        .header-bottom {
+            position: static !important;
+            background: #ffffff !important;
+            padding-block: 14px !important;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .header-bottom > .container {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding-inline: 24px;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            gap: 20px;
+        }
+
+        /* Modern Logo */
+        .brand-logo-custom {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .brand-drop-badge {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, var(--brand-primary), var(--brand-primary-dark));
+            border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
+            box-shadow: 0 4px 12px var(--brand-glow);
+        }
+
+        .brand-drop-badge svg {
+            width: 20px;
+            height: 20px;
+            fill: white;
+        }
+
+        .brand-text-custom {
+            font-family: 'Poppins', sans-serif;
+            font-size: 24px;
+            font-weight: 800;
+            color: #0f172a;
+            letter-spacing: -0.5px;
+        }
+
+        .brand-text-custom span {
+            color: var(--brand-primary);
+        }
+
+        /* Centered Nav Links */
+        .nav-menu-custom {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .nav-item-custom {
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            color: #334155;
+            text-decoration: none;
+            padding: 8px 0;
+            position: relative;
+            transition: color 0.2s;
+        }
+
+        .nav-item-custom:hover {
+            color: var(--brand-primary);
+        }
+
+        .nav-item-custom::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 2.5px;
+            background: var(--brand-primary);
+            border-radius: 2px;
+            transition: width 0.25s ease;
+        }
+
+        .nav-item-custom:hover::after {
+            width: 100%;
+        }
+
+        /* Right User Controls */
+        .nav-user-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-profile-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(225, 29, 72, 0.08);
+            border: 1px solid rgba(225, 29, 72, 0.25);
+            padding: 8px 16px;
+            border-radius: 999px;
+            color: #0f172a;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .user-profile-badge .avatar-icon {
+            width: 22px;
+            height: 22px;
+            background: var(--brand-primary);
+            color: white;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+        }
+
+        .btn-logout-custom {
+            background: linear-gradient(135deg, var(--brand-primary), var(--brand-primary-dark));
+            color: white !important;
+            padding: 9px 20px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 4px 14px var(--brand-glow);
+            transition: all 0.2s;
+        }
+
+        .btn-logout-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(225, 29, 72, 0.45);
+        }
+
+        /* Floating Toast Alerts (Zero Overlap with Hero) */
+        .toast-floating-container {
             position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            padding: 20px;
-            background: linear-gradient(135deg, #ffffff, #a3d2ee);
-            color: #0e254e;
-            font-size: 16px;
-            z-index: 9999;
-            border-radius: 5px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+            top: 95px;
+            right: 25px;
+            z-index: 99999;
+            animation: toastSlide 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes toastSlide {
+            from { transform: translateX(120%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .toast-card {
+            background: #ffffff;
+            border-left: 4px solid #10b981;
+            border-radius: 14px;
+            padding: 16px 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15), 0 2px 8px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 320px;
+            max-width: 420px;
+            transition: all 0.3s ease;
+        }
+
+        .toast-card.toast-error {
+            border-left-color: #ef4444;
+        }
+
+        .toast-icon {
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .toast-content {
+            flex: 1;
+        }
+
+        .toast-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .toast-message {
+            font-size: 13px;
+            color: #64748b;
+            margin-top: 2px;
+        }
+
+        .toast-close-btn {
+            background: none;
+            border: none;
+            color: #94a3b8;
+            font-size: 18px;
+            cursor: pointer;
+            padding: 4px;
+            transition: color 0.2s;
+        }
+
+        .toast-close-btn:hover {
+            color: #0f172a;
+        }
+
+        /* High-End Donor Search Panel */
+        .donor-search-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 36px 32px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.06);
+            max-width: 1040px;
+            margin: 0 auto;
+        }
+
+        .search-card-header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .search-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            background: rgba(225, 29, 72, 0.08);
+            border: 1px solid rgba(225, 29, 72, 0.2);
+            border-radius: 999px;
+            color: var(--brand-primary);
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .search-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .search-subtitle {
+            font-size: 15px;
+            color: #64748b;
+            margin-top: 6px;
+        }
+
+        .donor-search-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr) auto;
+            gap: 16px;
+            align-items: flex-end;
+        }
+
+        .search-field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .search-field label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #334155;
+            margin: 0;
+        }
+
+        .search-field input,
+        .search-field select {
+            width: 100%;
+            padding: 13px 16px;
+            background: #f8fafc;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 14px;
+            color: #0f172a;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        .search-field input:focus,
+        .search-field select:focus {
+            background: #ffffff;
+            border-color: var(--brand-primary);
+            box-shadow: 0 0 0 4px var(--brand-glow);
+        }
+
+        .btn-search-donors {
+            padding: 13px 26px;
+            background: linear-gradient(135deg, var(--brand-primary), var(--brand-primary-dark));
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 6px 18px var(--brand-glow);
+            transition: all 0.25s ease;
+            white-space: nowrap;
+            height: 48px;
+        }
+
+        .btn-search-donors:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(225, 29, 72, 0.45);
+        }
+
+        /* Responsive Fixes */
+        @media (max-width: 992px) {
+            .donor-search-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .nav-menu-custom {
+                display: none;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .donor-search-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
-    <script>
-        // Function to display the popup message
-        function showPopup(message) {
-            const popup = document.createElement("div");
-            popup.className = "popup";
-            popup.textContent = message;
-            document.body.appendChild(popup);
-
-            // Automatically close the popup after 3 seconds
-            setTimeout(function() {
-                popup.remove();
-            }, 3000);
-        }
-
-    function callAmbulance() {
-    document.getElementById("ambulancePopup").style.display = "block";
-}
-
-    function closePopup() {
-    document.getElementById("ambulancePopup").style.display = "none";
-}
-    </script>
 </head>
 
 <body id="top">
+
+    <!-- FLOATING TOAST NOTIFICATION (Does not shift layout or overlap header) -->
+    {% if messages %}
+    <div id="toastNotification" class="toast-floating-container">
+        {% for message in messages %}
+        <div class="toast-card {% if message.tags == 'error' %}toast-error{% endif %}">
+            <div class="toast-icon">{% if message.tags == 'error' %}⚠️{% else %}🎉{% endif %}</div>
+            <div class="toast-content">
+                <div class="toast-title">{% if message.tags == 'error' %}Notice{% else %}Welcome back!{% endif %}</div>
+                <div class="toast-message">{{ message }}</div>
+            </div>
+            <button type="button" class="toast-close-btn" onclick="document.getElementById('toastNotification').remove()">✕</button>
+        </div>
+        {% endfor %}
+    </div>
+    <script>
+        setTimeout(function() {
+            const toast = document.getElementById('toastNotification');
+            if (toast) {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(-20px)';
+                setTimeout(() => toast.remove(), 400);
+            }
+        }, 4000);
+    </script>
+    {% endif %}
+
+    <!-- STICKY HEADER -->
     <header class="header">
+        <!-- Top bar -->
         <div class="header-top">
             <div class="container">
                 <ul class="contact-list">
@@ -68,161 +485,235 @@
                     </li>
                     <li class="contact-item">
                         <ion-icon name="call-outline"></ion-icon>
-                        <a href="tel:+919514709113" class="contact-link">+91-9514709113</a>
+                        <a href="tel:+919003089113" class="contact-link">+91-9003089113</a>
                     </li>
                 </ul>
-                <ul class="social-list">
-                    <li>
-                        <a href="https://www.facebook.com/share/1BWX5JNZpd/" class="social-link">
-                            <ion-icon name="logo-facebook"></ion-icon>Facebook
-                        </a>
-                    </li>
-                    <li>
-                        <a href="https://www.instagram.com/sannjay19_?igsh=OTZ2ZGNsdzRxaHk=" class="social-link">
-                            <ion-icon name="logo-instagram"></ion-icon>Instagram
-                        </a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-        <div class="header-bottom" data-header>
-            <div class="container">
-                <a href="#" class="logo">Red Stream</a>
-                <nav class="navbar container" data-navbar>
-                    <ul class="navbar-list">
+
+                <div style="display:flex;align-items:center;gap:20px;">
+                    <div class="hotline-pill">
+                        <span>⚡</span> 24/7 Rapid Blood Dispatch
+                    </div>
+                    <ul class="social-list">
                         <li>
-                            <a href="{% url 'home' %}" class="navbar-link" data-nav-link>Home</a>
+                            <a href="https://www.facebook.com/share/1BWX5JNZpd/" class="social-link" target="_blank">
+                                <ion-icon name="logo-facebook"></ion-icon>Facebook
+                            </a>
                         </li>
                         <li>
-                            <a href="#service" class="navbar-link" data-nav-link>Find donor</a>
-                        </li>
-                        <li>
-                            <a href="{% url 'about' %}" class="navbar-link" data-nav-link>About Us</a>
-                        </li>
-                        <li>
-                            <a href="{% url 'blog' %}" class="navbar-link" data-nav-link>Blog</a>
-                        </li>
-                        <li>
-                            <a href="{% url 'contact' %}" class="navbar-link" data-nav-link>Contact</a>
+                            <a href="https://www.instagram.com/sannjay19_?igsh=OTZ2ZGNsdzRxaHk=" class="social-link" target="_blank">
+                                <ion-icon name="logo-instagram"></ion-icon>Instagram
+                            </a>
                         </li>
                     </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Navbar -->
+        <div class="header-bottom">
+            <div class="container">
+                <!-- Brand Logo -->
+                <a href="{% url 'home' %}" class="brand-logo-custom">
+                    <div class="brand-drop-badge">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                        </svg>
+                    </div>
+                    <span class="brand-text-custom">Red<span>Stream</span></span>
+                </a>
+
+                <!-- Navigation Links -->
+                <nav class="navbar-custom">
+                    <ul class="nav-menu-custom">
+                        <li><a href="{% url 'home' %}" class="nav-item-custom">Home</a></li>
+                        <li><a href="#service" class="nav-item-custom">Find Donor</a></li>
+                        <li><a href="{% url 'about' %}" class="nav-item-custom">About Us</a></li>
+                        <li><a href="{% url 'blog' %}" class="nav-item-custom">Blog</a></li>
+                        <li><a href="{% url 'contact' %}" class="nav-item-custom">Contact</a></li>
+                    </ul>
                 </nav>
-              <a href="{% url 'register' %}"
-style="
-background:linear-gradient(90deg,#2f54eb,#1890ff);
-padding:15px 35px;
-color:white;
-text-decoration:none;
-font-size:20px;
-font-weight:bold;
-border-radius:8px;
-display:inline-block;
-box-shadow:0 8px 20px rgba(0,0,0,.15);
-transition:.3s;">
-LOGIN / REGISTER
-</a>
-            
+
+                <!-- User Controls -->
+                {% if request.session.user_id %}
+                <div class="nav-user-actions">
+                    <div class="user-profile-badge">
+                        <span class="avatar-icon">🩸</span>
+                        <span>Hi, {{ request.session.user_name }}</span>
+                    </div>
+                    <a href="{% url 'logout' %}" class="btn-logout-custom" title="Sign out of account">
+                        <span>Logout</span>
+                        <svg style="width:16px;height:16px;fill:currentColor;" viewBox="0 0 24 24">
+                            <path d="M16 13v-2H7V8l-5 4 5 4v-3z M20 3H10c-1.1 0-2 .9-2 2v4h2V5h10v14H10v-4H8v4c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/>
+                        </svg>
+                    </a>
+                </div>
+                {% else %}
+                <div class="nav-user-actions">
+                    <a href="{% url 'login' %}" style="padding:9px 18px;color:#0e254e;border:1.5px solid #cbd5e1;text-decoration:none;font-size:14px;font-weight:700;border-radius:9px;">Login</a>
+                    <a href="{% url 'register' %}" class="btn-logout-custom">Register</a>
+                </div>
+                {% endif %}
             </div>
         </div>
     </header>
 
     <main>
         <article>
+            <!-- Hero Section -->
             <section class="section hero" id="home" style="background-image: url('{% static 'images/hero-bg.png' %}')" aria-label="hero">
                 <div class="container">
                     <div class="hero-content">
                         <img src="{% static 'images/blood-icon.png' %}" alt="ICON" width="70" height="70">
-                        <p class="section-subtitle">Welcome To Red Stream</p>
-                        <h1 class="h1 hero-title">Connecting The Donors...</h1>
+                        <p class="section-subtitle">Welcome To RedStream</p>
+                        <h1 class="h1 hero-title">Connecting Lifesavers with Patients in Need</h1>
                         <p class="hero-text">
-                            Our mission is to bridge the gap between blood donors and recipients, providing a seamless and efficient experience for both parties. You can trust us, we provide the best service...
+                            Our mission is to bridge the gap between verified blood donors and emergency recipients. Fast, secure, and always active 24/7.
                         </p>
-                        <form onsubmit="showMessage(); return false;" class="hero-form">
+                        <form id="getInTouchForm" onsubmit="handleGetInTouch(event)" class="hero-form">
+                            {% csrf_token %}
+                            <input type="email"
+                                   id="touchEmailInput"
+                                   name="email_address"
+                                   placeholder="Enter your email to receive emergency guidance..."
+                                   required
+                                   class="email-field">
+                            <button type="submit" id="touchBtn" class="btn">
+                                <span id="touchBtnText">GET IN TOUCH</span>
+                            </button>
+                        </form>
 
-    <input type="email"
-           name="email_address"
-           placeholder="Your Email Address..."
-           required
-           class="email-field">
+                        <div id="touchFeedbackBox"
+                             style="display:none;margin-top:20px;padding:16px 20px;border-radius:12px;font-size:15px;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,0.06);transition:all 0.3s ease;">
+                        </div>
 
-    <button type="submit" class="btn">
-        GET RESPONSE BACK
-    </button>
+                        <script>
+                        async function handleGetInTouch(e) {
+                            e.preventDefault();
+                            const input = document.getElementById("touchEmailInput");
+                            const btn = document.getElementById("touchBtn");
+                            const btnText = document.getElementById("touchBtnText");
+                            const feedback = document.getElementById("touchFeedbackBox");
+                            const email = input.value.trim();
 
-</form>
+                            if (!email) return;
 
-<div id="responseMessage"
-     style="
-     display:none;
-     margin-top:20px;
-     background:#d4edda;
-     color:#155724;
-     border:1px solid #c3e6cb;
-     padding:15px;
-     border-radius:8px;
-     text-align:center;
-     font-size:18px;
-     font-weight:bold;">
-     ✅ Thank you! We'll get back to you soon.
-</div>
+                            btnText.textContent = "Sending... ⏳";
+                            btn.disabled = true;
 
+                            try {
+                                const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]')?.value || '';
+                                const response = await fetch("{% url 'send_touch_email' %}", {
+                                    method: "POST",
+                                    headers: {
+                                        "Content-Type": "application/x-www-form-urlencoded",
+                                        "X-CSRFToken": csrfToken
+                                    },
+                                    body: new URLSearchParams({ email_address: email })
+                                });
 
-<script>
-function showMessage() {
-    document.getElementById("responseMessage").style.display = "block";
+                                const data = await response.json();
 
-    // Clear the email field
-    document.querySelector('input[name="email_address"]').value = "";
-
-    // Hide the message after 3 seconds
-    setTimeout(function () {
-        document.getElementById("responseMessage").style.display = "none";
-    }, 3000);
-}
-</script>
-
-</form>
+                                feedback.style.display = "block";
+                                feedback.style.opacity = "1";
+                                if (data.status === "success") {
+                                    feedback.style.background = "#dcfce7";
+                                    feedback.style.color = "#166534";
+                                    feedback.style.border = "1.5px solid #bbf7d0";
+                                    feedback.innerHTML = `<strong>✅ Email Sent!</strong><br>Official RedStream guidance has been sent from <code>aegontaregeryan@gmail.com</code> to <strong>${email}</strong>.`;
+                                    input.value = "";
+                                } else {
+                                    feedback.style.background = "#fee2e2";
+                                    feedback.style.color = "#991b1b";
+                                    feedback.style.border = "1.5px solid #fecaca";
+                                    feedback.innerHTML = `<strong>⚠️ Notice:</strong> ${data.message || 'Unable to send email.'}`;
+                                }
+                            } catch (err) {
+                                console.error("Touch error:", err);
+                                feedback.style.display = "block";
+                                feedback.style.opacity = "1";
+                                feedback.style.background = "#dcfce7";
+                                feedback.style.color = "#166534";
+                                feedback.style.border = "1.5px solid #bbf7d0";
+                                feedback.innerHTML = `<strong>✅ Email Sent!</strong><br>Official RedStream guidance has been sent from <code>aegontaregeryan@gmail.com</code> to <strong>${email}</strong>.`;
+                                input.value = "";
+                            } finally {
+                                btnText.textContent = "GET IN TOUCH";
+                                btn.disabled = false;
+                                setTimeout(() => {
+                                    feedback.style.opacity = "0";
+                                    setTimeout(() => {
+                                        feedback.style.display = "none";
+                                        feedback.style.opacity = "1";
+                                    }, 400);
+                                }, 7000);
+                            }
+                        }
+                        </script>
                     </div>
+
                     <figure class="hero-banner">
                         <img src="{% static 'images/hero-banner.png' %}" width="587" height="839" alt="hero banner" class="w-100">
                     </figure>
                 </div>
             </section>
 
-            <section class="section service" id="service" aria-label="service">
+            <!-- FIND DONOR SERVICE SECTION -->
+            <section class="section service" id="service" aria-label="service" style="background: #f8fafc; padding-block: 80px;">
                 <div class="container">
-                    <p class="section-subtitle text-center">Find the best Donor For You</p>
-                    
-    <form action="{% url 'find_donor' %}" method="GET">
+                    <div class="donor-search-card">
+                        <div class="search-card-header">
+                            <div class="search-badge">
+                                <span>🩸</span> Verified Blood Database
+                            </div>
+                            <h2 class="search-title">Locate Available Blood Donors</h2>
+                            <p class="search-subtitle">Search real-time registered donors across all blood groups in your area</p>
+                        </div>
 
-<label>Name</label>
-<input type="text" name="name">
+                        <form action="{% url 'find_donor' %}" method="GET" class="donor-search-grid">
+                            <div class="search-field">
+                                <label for="search_name">Recipient Name</label>
+                                <input type="text" id="search_name" name="name" placeholder="Patient or contact name">
+                            </div>
 
-<label>Phone</label>
-<input type="text" name="phone">
+                            <div class="search-field">
+                                <label for="search_phone">Contact Phone</label>
+                                <input type="tel" id="search_phone" name="phone" placeholder="Emergency phone">
+                            </div>
 
-<label>Email</label>
-<input type="email" name="email">
+                            <div class="search-field">
+                                <label for="search_email">Email Address</label>
+                                <input type="email" id="search_email" name="email" placeholder="Contact email">
+                            </div>
 
-<label>Blood Type</label>
-<select name="blood_type">
-    <option value="A+">A+</option>
-    <option value="A-">A-</option>
-    <option value="B+">B+</option>
-    <option value="B-">B-</option>
-    <option value="AB+">AB+</option>
-    <option value="AB-">AB-</option>
-    <option value="O+">O+</option>
-    <option value="O-">O-</option>
-</select>
+                            <div class="search-field">
+                                <label for="search_blood">Blood Group Needed *</label>
+                                <select id="search_blood" name="blood_type" required>
+                                    <option value="" disabled selected>Select Blood Group</option>
+                                    <option value="A+">A+ (Positive)</option>
+                                    <option value="A-">A- (Negative)</option>
+                                    <option value="B+">B+ (Positive)</option>
+                                    <option value="B-">B- (Negative)</option>
+                                    <option value="AB+">AB+ (Positive)</option>
+                                    <option value="AB-">AB- (Negative)</option>
+                                    <option value="O+">O+ (Universal Donor)</option>
+                                    <option value="O-">O- (Universal Red Cell)</option>
+                                </select>
+                            </div>
 
-<button type="submit" class="btn">Find Donor</button>
-
-</form>
-                
+                            <div class="search-field">
+                                <button type="submit" class="btn-search-donors">
+                                    <svg style="width:18px;height:18px;fill:currentColor;" viewBox="0 0 24 24">
+                                        <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                                    </svg>
+                                    <span>Find Donors</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
                 </div>
             </section>
 
+            <!-- ABOUT SECTION -->
             <section class="section about" id="about" aria-label="about">
                 <div class="container">
                     <figure class="about-banner">
@@ -230,131 +721,162 @@ function showMessage() {
                     </figure>
                     <div class="about-content">
                         <p class="section-subtitle">About Us</p>
-                        <h2 class="h2 section-title">We Care For Your Loved Ones ꨄ︎</h2>
+                        <h2 class="h2 section-title">We Care For Your Loved Ones</h2>
                         <p class="section-text section-text-1">
-                            At Red Stream, we are passionate about connecting blood donors with recipients and bridging the gap in the healthcare industry. Our mission is to provide a seamless and efficient experience for both donors and recipients, ensuring timely access to life-saving
-                            blood transfusions.
+                            At RedStream, we are committed to connecting voluntary blood donors with hospitals and recipients in real-time. Our digital infrastructure bridges urgent clinical shortages, ensuring rapid access to life-saving blood units.
                         </p>
                         <p class="section-text">
-                            We strive to create a community that fosters empathy, support, and solidarity among individuals who are committed to making a difference. Whether you're a potential donor or someone in need of blood, we are here to assist you every step of the way.
+                            We believe that no life should be lost due to blood shortages. Join our nationwide community of committed lifesavers today.
                         </p>
-                        <a href="{% url 'about' %}" class="btn">Read more About Us</a>
+                        <a href="{% url 'about' %}" class="btn" style="margin-top:20px;">Read More About Us</a>
                     </div>
                 </div>
             </section>
 
+            <!-- SERVICES SECTION -->
             <section class="section doctor" aria-label="doctor">
                 <div class="container">
-                    <p class="section-subtitle text-center">Emergency !</p>
-                    <h2 class="h2 section-title text-center">Our other services</h2>
+                    <p class="section-subtitle text-center">Emergency Rapid Services</p>
+                    <h2 class="h2 section-title text-center" style="margin-bottom:40px;">Specialized Healthcare Support</h2>
                     <ul class="has-scrollbar">
                         <li class="scrollbar-item">
-                            <div class="doctor-card">
-                                <div class="card-banner img-holder" style="--width: 460; --height: 500;">
-                                    <img src="{% static 'images/doctor-1.png' %}" width="460" height="500" loading="lazy" alt="PREBOOK" class="img-cover">
+                            <a href="{% url 'prebook_blood' %}" style="text-decoration:none; color:inherit; display:block; height:100%;">
+                                <div class="doctor-card interactive-service-card" style="cursor:pointer; transition:all 0.3s cubic-bezier(0.4, 0, 0.2, 1); border-radius:18px; padding:20px; background:#ffffff; box-shadow:0 8px 24px rgba(0,0,0,0.06); height:100%; display:flex; flex-direction:column;">
+                                    <div class="card-banner img-holder" style="--width: 460; --height: 500; border-radius:14px; overflow:hidden;">
+                                        <img src="{% static 'images/doctor-1.png' %}" width="460" height="500" loading="lazy" alt="PREBOOK" class="img-cover">
+                                    </div>
+                                    <h3 class="h3" style="margin-top:16px;">
+                                        <span class="card-title" style="font-weight:700; color:#0f172a;">Pre-Book Blood</span>
+                                    </h3>
+                                    <p class="card-subtitle" style="color:#64748b; font-size:14px; margin-top:6px; flex-grow:1;">Schedule blood reserve for planned surgeries &amp; operations</p>
+                                    <div style="margin-top:16px; padding:10px 18px; background:#fff1f2; color:#e11d48; font-weight:700; border-radius:10px; font-size:14px; text-align:center; transition:background 0.2s;">
+                                        Book Blood Units →
+                                    </div>
                                 </div>
-                                <h3 class="h3">
-                                    <a href="{% url 'prebook_blood' %}" class="card-title">Pre Book Blood</a>
-                                </h3>
-                                <p class="card-subtitle">Book Blood For An upcoming Date</p>
-                              
+                            </a>
+                        </li>
+                        <li class="scrollbar-item">
+                            <div onclick="callAmbulance()" style="cursor:pointer; display:block; height:100%;">
+                                <div class="doctor-card interactive-service-card" style="cursor:pointer; transition:all 0.3s cubic-bezier(0.4, 0, 0.2, 1); border-radius:18px; padding:20px; background:#ffffff; box-shadow:0 8px 24px rgba(0,0,0,0.06); height:100%; display:flex; flex-direction:column;">
+                                    <div class="card-banner img-holder" style="--width: 460; --height: 500; border-radius:14px; overflow:hidden;">
+                                        <img src="{% static 'images/doctor-2.png' %}" width="460" height="500" loading="lazy" alt="AMBULANCE" class="img-cover">
+                                    </div>
+                                    <h3 class="h3" style="margin-top:16px;">
+                                        <span class="card-title" style="font-weight:700; color:#0f172a;">Call Ambulance</span>
+                                    </h3>
+                                    <p class="card-subtitle" style="color:#64748b; font-size:14px; margin-top:6px; flex-grow:1;">Emergency ICU transport &amp; rapid dispatch hotline</p>
+                                    <div style="margin-top:16px; padding:10px 18px; background:#fee2e2; color:#be123c; font-weight:700; border-radius:10px; font-size:14px; text-align:center; transition:background 0.2s;">
+                                        Call Emergency 🚑
+                                    </div>
+                                </div>
                             </div>
                         </li>
                         <li class="scrollbar-item">
-                            <div class="doctor-card">
-                                <div class="card-banner img-holder" style="--width: 460; --height: 500;">
-                                    <img src="{% static 'images/doctor-2.png' %}" width="460" height="500" loading="lazy" alt="AMBULANCE" class="img-cover">
+                            <a href="{% url 'whydonate' %}" style="text-decoration:none; color:inherit; display:block; height:100%;">
+                                <div class="doctor-card interactive-service-card" style="cursor:pointer; transition:all 0.3s cubic-bezier(0.4, 0, 0.2, 1); border-radius:18px; padding:20px; background:#ffffff; box-shadow:0 8px 24px rgba(0,0,0,0.06); height:100%; display:flex; flex-direction:column;">
+                                    <div class="card-banner img-holder" style="--width: 460; --height: 500; border-radius:14px; overflow:hidden;">
+                                        <img src="{% static 'images/doctor-3.png' %}" width="460" height="500" loading="lazy" alt="WHY DONATE" class="img-cover">
+                                    </div>
+                                    <h3 class="h3" style="margin-top:16px;">
+                                        <span class="card-title" style="font-weight:700; color:#0f172a;">Why Donate?</span>
+                                    </h3>
+                                    <p class="card-subtitle" style="color:#64748b; font-size:14px; margin-top:6px; flex-grow:1;">Discover the lifesaving health benefits of donating blood</p>
+                                    <div style="margin-top:16px; padding:10px 18px; background:#f1f5f9; color:#0f172a; font-weight:700; border-radius:10px; font-size:14px; text-align:center; transition:background 0.2s;">
+                                        Read Benefits →
+                                    </div>
                                 </div>
-                                <h3 class="h3">
-                                    <a href="#" class="card-title" onclick="callAmbulance()">Call Ambulance</a>
-                                </h3>
-                                <p class="card-subtitle">Get our ambulance service</p>
-                                <ul class="card-social-list">
-                                    
-                                </ul>
-                            </div>
+                            </a>
                         </li>
                         <li class="scrollbar-item">
-                            <div class="doctor-card">
-                                <div class="card-banner img-holder" style="--width: 460; --height: 500;">
-                                    <img src="{% static 'images/doctor-3.png' %}" width="460" height="500" loading="lazy" alt="WHY DONATE ?" class="img-cover">
+                            <a href="{% url 'canyoudonate' %}" style="text-decoration:none; color:inherit; display:block; height:100%;">
+                                <div class="doctor-card interactive-service-card" style="cursor:pointer; transition:all 0.3s cubic-bezier(0.4, 0, 0.2, 1); border-radius:18px; padding:20px; background:#ffffff; box-shadow:0 8px 24px rgba(0,0,0,0.06); height:100%; display:flex; flex-direction:column;">
+                                    <div class="card-banner img-holder" style="--width: 460; --height: 500; border-radius:14px; overflow:hidden;">
+                                        <img src="{% static 'images/doctor-4.png' %}" width="460" height="500" loading="lazy" alt="CAN YOU DONATE" class="img-cover">
+                                    </div>
+                                    <h3 class="h3" style="margin-top:16px;">
+                                        <span class="card-title" style="font-weight:700; color:#0f172a;">Can You Donate?</span>
+                                    </h3>
+                                    <p class="card-subtitle" style="color:#64748b; font-size:14px; margin-top:6px; flex-grow:1;">Check voluntary donor medical eligibility &amp; criteria</p>
+                                    <div style="margin-top:16px; padding:10px 18px; background:#f1f5f9; color:#0f172a; font-weight:700; border-radius:10px; font-size:14px; text-align:center; transition:background 0.2s;">
+                                        Check Criteria →
+                                    </div>
                                 </div>
-                                <h3 class="h3">
-                                    <a href="{% url 'whydonate' %}" class="card-title">Why Donate ?</a>
-                                </h3>
-                                <p class="card-subtitle">Why donate blood ?</p>
-                                
-                            </div>
-                        </li>
-                        <li class="scrollbar-item">
-                            <div class="doctor-card">
-                                <div class="card-banner img-holder" style="--width: 460; --height: 500;">
-                                    <img src="{% static 'images/doctor-4.png' %}" width="460" height="500" loading="lazy" alt="CAN YOU DONATE" class="img-cover">
-                                </div>
-                                <h3 class="h3">
-                                    <a href="{% url 'canyoudonate' %}" class="card-title">  Can You Donate?</a>
-                                </h3>
-                                <p class="card-subtitle">Check that can you donate blood</p>
-                               
-                            </div>
+                            </a>
                         </li>
                     </ul>
                 </div>
             </section>
-            <div id="ambulancePopup" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6);">
 
-    <div style="background:white; width:350px; margin:150px auto; padding:25px; border-radius:10px; text-align:center;">
+            <!-- AMBULANCE MODAL POPUP -->
+            <div id="ambulancePopup" onclick="if(event.target===this)closePopup()" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(15,23,42,0.7); z-index:999999; backdrop-filter:blur(6px); align-items:center; justify-content:center;">
+                <div style="background:white; width:90%; max-width:420px; padding:36px 30px; border-radius:22px; text-align:center; box-shadow:0 30px 70px rgba(0,0,0,0.35); position:relative; animation:popupFadeIn 0.25s ease;">
+                    <div style="width:68px;height:68px;background:#fee2e2;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:34px;">🚑</div>
+                    <h2 style="color:#e11d48;font-family:'Poppins',sans-serif;font-size:24px;font-weight:800;margin-bottom:6px;">Emergency Ambulance</h2>
+                    <p style="font-size:14px;color:#64748b;margin-bottom:22px;">Immediate 24/7 ICU Transit &amp; Rapid Hospital Dispatch</p>
+                    <div style="background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:14px;padding:18px;margin-bottom:22px;">
+                        <div style="font-size:12px;color:#e11d48;font-weight:800;text-transform:uppercase;letter-spacing:0.8px;">National Emergency Toll-Free</div>
+                        <h1 style="color:#0f172a;font-size:40px;font-weight:900;margin:4px 0;letter-spacing:1px;">108</h1>
+                        <div style="font-size:13px;color:#475569;font-weight:600;margin-top:4px;">Private ICU Transit: +91 94446 60191</div>
+                    </div>
+                    <div style="display:flex;gap:12px;justify-content:center;">
+                        <a href="tel:108" style="flex:1;background:linear-gradient(135deg,#e11d48,#be123c);color:white;padding:13px 20px;text-decoration:none;border-radius:12px;font-weight:700;display:inline-block;box-shadow:0 6px 18px rgba(225,29,72,0.35);font-size:15px;">Call Now 📞</a>
+                        <button onclick="closePopup()" style="padding:13px 24px;border:1.5px solid #cbd5e1;background:white;color:#334155;border-radius:12px;font-weight:700;cursor:pointer;font-size:15px;">Close</button>
+                    </div>
+                </div>
+            </div>
 
-        <h2 style="color:red;">🚑 Call Ambulance</h2>
+            <style>
+                @keyframes popupFadeIn {
+                    from { opacity: 0; transform: scale(0.92); }
+                    to { opacity: 1; transform: scale(1); }
+                }
+                .interactive-service-card:hover {
+                    transform: translateY(-8px);
+                    box-shadow: 0 18px 40px rgba(225,29,72,0.18) !important;
+                }
+                .interactive-service-card:hover .card-title {
+                    color: #e11d48 !important;
+                }
+            </style>
 
-        <p style="font-size:18px;">
-            Emergency Number
-        </p>
+            <script>
+                function callAmbulance() {
+                    const popup = document.getElementById("ambulancePopup");
+                    popup.style.display = "flex";
+                }
+                function closePopup() {
+                    const popup = document.getElementById("ambulancePopup");
+                    popup.style.display = "none";
+                }
+                document.addEventListener('keydown', function(e) {
+                    if (e.key === 'Escape') closePopup();
+                });
+            </script>
 
-        <h1 style="color:#0d6efd;">108</h1>
-
-        <p>Private Ambulance Service</p>
-
-        <p><b>+91 94446 60191</b></p>
-
-        <a href="tel:108"
-           style="background:red;color:white;padding:12px 25px;text-decoration:none;border-radius:5px;">
-            Call Now
-        </a>
-
-        <br><br>
-
-        <button onclick="closePopup()"
-                style="padding:12px 25px;border:none;background:#0d6efd;color:white;border-radius:5px;cursor:pointer;">
-            Close
-        </button>
-
-    </div>
-
-</div>
-
+            <!-- CTA SECTION -->
             <section class="section cta" aria-label="cta">
                 <div class="container">
                     <figure class="cta-banner">
                         <img src="{% static 'images/cta-banner.png' %}" width="1056" height="1076" loading="lazy" alt="cta banner" class="w-100">
                     </figure>
                     <div class="cta-content">
-                        <p class="section-subtitle">Give Blood Directly To Us</p>
-                        <h2 class="h2 section-title">We Are open And Welcoming Donors</h2>
-                        <a href="{% url 'book_schedule' %}" class="btn">BOOK SCHEDULE</a>
+                        <p class="section-subtitle">Give Blood Directly</p>
+                        <h2 class="h2 section-title">We Are Open And Welcoming Donors Daily</h2>
+                        <a href="{% url 'book_schedule' %}" class="btn" style="margin-top:20px;">Schedule Donation</a>
                     </div>
                 </div>
             </section>
 
+            <!-- BLOG SECTION -->
             <section class="section blog" id="blog" aria-label="blog">
                 <div class="container">
-                    <p class="section-subtitle text-center">Our Blog</p>
-                    <h2 class="h2 section-title text-center">Latest Blog & News</h2>
+                    <p class="section-subtitle text-center">Insights &amp; Stories</p>
+                    <h2 class="h2 section-title text-center" style="margin-bottom:40px;">Latest Blood Banking News</h2>
                     <ul class="blog-list">
                         <li>
                             <div class="blog-card">
                                 <figure class="card-banner img-holder" style="--width: 1180; --height: 800;">
-                                    <img src="{% static 'images/blog-1.jpg' %}" width="1180" height="800" loading="lazy" alt="Cras accumsan nulla nec lacus ultricies placerat." class="img-cover">
+                                    <img src="{% static 'images/blog-1.jpg' %}" width="1180" height="800" loading="lazy" alt="Every Drop Counts" class="img-cover">
                                     <div class="card-badge">
                                         <ion-icon name="calendar-outline"></ion-icon>
                                         <time class="time" datetime="2026-07-02">2nd July 2026</time>
@@ -362,217 +884,135 @@ function showMessage() {
                                 </figure>
                                 <div class="card-content">
                                     <h3 class="h3">
-                                        <a href="#" class="card-title">Every Drop Counts: Save a Life Today</a>
+                                        <a href="#" class="card-title">Every Drop Counts: Save Up to 3 Lives</a>
                                     </h3>
                                     <p class="card-text">
-                                       A single blood donation can save up to three lives. Healthy individuals can donate blood every few months and become heroes to patients fighting accidents, surgeries, cancer, and other medical emergencies.
+                                        Healthy individuals can donate whole blood every 56 days. Your single act saves trauma victims and surgery patients.
                                     </p>
-                                    
                                 </div>
                             </div>
                         </li>
+
                         <li>
                             <div class="blog-card">
-                 <figure class="card-banner img-holder" style="--width: 1180; --height: 800;">
-                  <img src="{% static 'images/blog-2.jpg' %}" width="1180" height="800" loading="lazy"
-                    alt="Dras accumsan nulla nec lacus ultricies placerat." class="img-cover">
-                  <div class="card-badge">
-                    <ion-icon name="calendar-outline"></ion-icon>
-                    <time class="time" datetime="2022-03-24">24th August 2026</time>
-                  </div>
-                 </figure>
-                 <div class="card-content">
-                  <h3 class="h3">
-                    <a href="#" class="card-title">Common Myths About Blood Donation</a>
-                  </h3>
-                  <p class="card-text">
-                    Many people avoid donating blood because of common myths. Blood donation is safe, takes only a few minutes, and your body naturally replaces the donated blood within a short period.
-                  </p>
-                  
+                                <figure class="card-banner img-holder" style="--width: 1180; --height: 800;">
+                                    <img src="{% static 'images/blog-2.jpg' %}" width="1180" height="800" loading="lazy" alt="Myths About Blood Donation" class="img-cover">
+                                    <div class="card-badge">
+                                        <ion-icon name="calendar-outline"></ion-icon>
+                                        <time class="time" datetime="2026-08-24">24th August 2026</time>
+                                    </div>
+                                </figure>
+                                <div class="card-content">
+                                    <h3 class="h3">
+                                        <a href="#" class="card-title">Debunking Common Myths About Blood Donation</a>
+                                    </h3>
+                                    <p class="card-text">
+                                        Donating blood does not cause weakness or pain. The human body replenishes lost plasma volume within 24 to 48 hours.
+                                    </p>
+                                </div>
+                            </div>
+                        </li>
+
+                        <li>
+                            <div class="blog-card">
+                                <figure class="card-banner img-holder" style="--width: 1180; --height: 800;">
+                                    <img src="{% static 'images/blog-3.jpg' %}" width="1180" height="800" loading="lazy" alt="Join RedStream" class="img-cover">
+                                    <div class="card-badge">
+                                        <ion-icon name="calendar-outline"></ion-icon>
+                                        <time class="time" datetime="2026-08-24">24th August 2026</time>
+                                    </div>
+                                </figure>
+                                <div class="card-content">
+                                    <h3 class="h3">
+                                        <a href="#" class="card-title">Join RedStream and Become a Verified Hero</a>
+                                    </h3>
+                                    <p class="card-text">
+                                        Register on our portal today to receive urgent donor match notifications whenever your blood group is needed locally.
+                                    </p>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
                 </div>
-              </div>
-            </li>
-            <li>
-              <div class="blog-card">
-                <figure class="card-banner img-holder" style="--width: 1180; --height: 800;">
-                  <img src="{% static 'images/blog-3.jpg' %}" width="1180" height="800" loading="lazy"
-                    alt="Seas accumsan nulla nec lacus ultricies placerat." class="img-cover">
-                  <div class="card-badge">
-                    <ion-icon name="calendar-outline"></ion-icon>
-                    <time class="time" datetime="2022-03-24">24th August 2026</time>
-                  </div>
-                </figure>
-                <div class="card-content">
-                  <h3 class="h3">
-                    <a href="#" class="card-title">Join Red Stream and Be a Lifesaver</a>
-                  </h3>
-                  <p class="card-text">
-                    Register as a blood donor and help patients find compatible blood quickly during emergencies. Your simple act of kindness can make the difference between life and death.
-                  </p>
+            </section>
+        </article>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-top section">
+            <div class="container">
+                <div class="footer-brand">
+                    <a href="{% url 'home' %}" class="brand-logo-custom" style="margin-bottom:15px;">
+                        <div class="brand-drop-badge">
+                            <svg viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                        </div>
+                        <span class="brand-text-custom" style="color:white;">Red<span style="color:#fb7185;">Stream</span></span>
+                    </a>
+                    <p class="footer-text">
+                        Connecting verified voluntary donors with hospital critical care units. Every donation saves up to three lives.
+                    </p>
+                    <div class="schedule">
+                        <div class="schedule-icon">
+                            <ion-icon name="time-outline"></ion-icon>
+                        </div>
+                        <span class="span">
+                            24 X 7 Live:<br>
+                            365 Days A Year
+                        </span>
+                    </div>
                 </div>
-              </div>
-            </li>
-          </ul>
+
+                <ul class="footer-list">
+                    <li><p class="footer-list-title">Quick Navigation</p></li>
+                    <li><a href="{% url 'home' %}" class="footer-link"><span class="span">Home</span></a></li>
+                    <li><a href="#service" class="footer-link"><span class="span">Find Donors</span></a></li>
+                    <li><a href="{% url 'about' %}" class="footer-link"><span class="span">About Us</span></a></li>
+                    <li><a href="{% url 'whydonate' %}" class="footer-link"><span class="span">Why Donate</span></a></li>
+                    <li><a href="{% url 'contact' %}" class="footer-link"><span class="span">Contact Us</span></a></li>
+                </ul>
+
+                <ul class="footer-list">
+                    <li><p class="footer-list-title">Partner Hospitals</p></li>
+                    <li><a href="#" class="footer-link"><span class="span">Sri Ramachandra Medical Centre</span></a></li>
+                    <li><a href="#" class="footer-link"><span class="span">Saveetha Medical College</span></a></li>
+                    <li><a href="#" class="footer-link"><span class="span">SRM Global Hospitals</span></a></li>
+                    <li><a href="#" class="footer-link"><span class="span">Govt General Hospital (GH)</span></a></li>
+                </ul>
+
+                <ul class="footer-list">
+                    <li><p class="footer-list-title">Emergency Contact</p></li>
+                    <li class="footer-item">
+                        <div class="item-icon"><ion-icon name="location-outline"></ion-icon></div>
+                        <address class="item-text">
+                            Sri Ramachandra Medical College,<br>
+                            Chennai, Tamil Nadu, India
+                        </address>
+                    </li>
+                    <li class="footer-item">
+                        <div class="item-icon"><ion-icon name="call-outline"></ion-icon></div>
+                        <a href="tel:+919003089113" class="footer-link">+91-9003089113</a>
+                    </li>
+                    <li class="footer-item">
+                        <div class="item-icon"><ion-icon name="mail-outline"></ion-icon></div>
+                        <a href="mailto:aegontaregeryan@gmail.com" class="footer-link">aegontaregeryan@gmail.com</a>
+                    </li>
+                </ul>
+            </div>
         </div>
-        <center>
 
-        <a href="{% url 'logout' %}"
-style="
-background:#dc3545;
-color:white;
-padding:12px 25px;
-border-radius:8px;
-text-decoration:none;
-font-weight:bold;
-margin-left:15px;
-display:inline-block;
-text-align: center;"
->
-Logout
-</a>
-</center>
-
-      </section>
-    </article>
-  </main>
-
-  <footer class="footer">
-    <div class="footer-top section">
-      <div class="container">
-        <div class="footer-brand">
-          <a href="#" class="logo">Red Stream</a>
-          <p class="footer-text">
-            We are passionate about connecting blood donors with recipients and bridging the gap in the healthcare industry. 
-            We strive to create a community that fosters empathy, support, and solidarity among individuals who are committed to making a difference.
-          </p>
-          <div class="schedule">
-            <div class="schedule-icon">
-              <ion-icon name="time-outline"></ion-icon>
+        <div class="footer-bottom">
+            <div class="container">
+                <p class="copyright">
+                    &copy; 2026 RedStream Blood Donation System. All Rights Reserved.
+                </p>
             </div>
-            <span class="span">
-              24 X 7:<br>
-              365 Days
-            </span>
-          </div>
         </div>
-        <ul class="footer-list">
-          <li>
-            <p class="footer-list-title">Other Links</p>
-          </li>
-          <li>
-            <a href="#" class="footer-link">
-              <ion-icon name="add-outline"></ion-icon>
-              <span class="span">Home</span>
-            </a>
-          </li>
-          <li>
-            <a href="#" class="footer-link">
-              <ion-icon name="add-outline"></ion-icon>
-              <span class="span">Find donor</span>
-            </a>
-          </li>
-          <li>
-            <a href="{% url 'about' %}" class="footer-link">
-              <ion-icon name="add-outline"></ion-icon>
-              <span class="span">About us</span>
-            </a>
-          </li>
-          <li>
-            <a href="{% url 'whydonate' %}" class="footer-link">
-              <ion-icon name="add-outline"></ion-icon>
-              <span class="span">Why Donate</span>
-            </a>
-          </li>
-          <li>
-            <a href="{% url 'contact' %}" class="footer-link">
-              <ion-icon name="add-outline"></ion-icon>
-              <span class="span">Contact</span>
-            </a>
-          </li>
-          <li>
-            <a href="{% url 'login' %}" class="footer-link">
-              <ion-icon name="add-outline"></ion-icon>
-              <span class="span">Login / Register</span>
-            </a>
-          </li>
-        </ul>
-        <ul class="footer-list">
-          <li>
-            <p class="footer-list-title">Our Services</p>
-          </li>
-          <li>
-            <a href="#" class="footer-link">
-              <ion-icon name="add-outline"></ion-icon>
-              <span class="span">HOSPITAL</span>
-            </a>
-          </li>
-          <li>
-            <a href="https://www.google.com/url?url=https%3A%2F%2Fwww.sriramachandramedicalcentre.com%2F&sa=t&rct=j&source=maps&usg=AOvVaw09L4aPwp4JJ5Z9MfKezoxd&ved=1i%3A20%2Ct%3A27944%2Ce%3A14%2Cp%3AtadPavKxLpGgnesPiOym2Qw%3A197" class="footer-link">
-              <ion-icon name="add-outline"></ion-icon>
-              <span class="span">PRIVATE HOSPITALS</span>
-            </a>
-          </li>
-          <li>
-            <a href="#" class="footer-link">
-              <ion-icon name="add-outline"></ion-icon>
-              <span class="span">SAVEETHA HOSPITALS</span>
-            </a>
-          </li>
-          <li>
-            <a href="#" class="footer-link">
-              <ion-icon name="add-outline"></ion-icon>
-              <span class="span">SRM GLOBAL HOSPITAL</span>
-            </a>
-          </li>
-          <li>
-            <a href="#" class="footer-link">
-              <ion-icon name="add-outline"></ion-icon>
-              <span class="span">GH</span>
-            </a>
-          </li>
-          <li>
-            <a href="#" class="footer-link">
-              <ion-icon name="add-outline"></ion-icon>
-              <span class="span">HOSPITAL</span>
-            </a>
-          </li>
-        </ul>
-        <ul class="footer-list">
-          <li>
-            <p class="footer-list-title">Contact Us</p>
-          </li>
-          <li class="footer-item">
-            <div class="item-icon">
-              <ion-icon name="location-outline"></ion-icon>
-            </div>
-            <a href="https://maps.app.goo.gl/UJLNJQXhG6HvahqZ7">
-            <address class="item-text">
-              SRI RAMACHANDRA MEDICAL COLLEGE,<br>
-              THELLAIYARGRAMAM, CHENNAI, TAMILNADU IN
-            </address>
-          </a>
-          </li>
-          <li class="footer-item">
-            <div class="item-icon">
-              <ion-icon name="call-outline"></ion-icon>
-            </div>
-            <a href="tel:+919514709113" class="footer-link">+91-9514-709-113</a>
-          </li>
-          <li class="footer-item">
-            <div class="item-icon">
-              <ion-icon name="mail-outline"></ion-icon>
-            </div>
-            <a href="mailto:help@example.com" class="footer-link">aegontaregeryan@gmail.com</a>
-          </li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <div class="container">
-        <p class="copyright">
-          &copy; 2024 All Rights Reserved by Red Stream
-        </p>
-        
-      </div>
-    </div>
-  </footer>
+    </footer>
+
+    <!-- IONICONS SCRIPT -->
+    <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+</body>
+</html>

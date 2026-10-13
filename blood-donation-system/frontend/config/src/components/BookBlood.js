@@ -12,45 +12,37 @@ function BookBlood() {
 
 
   const handleSubmit = async (e) => {
-
     e.preventDefault();
 
+    try {
+      const response = await fetch("http://127.0.0.1:8000/api/bookblood/", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          patient_name,
+          phone,
+          email,
+          blood_type,
+          units,
+          hospital,
+          booking_date,
+        }),
+      });
 
-    const response = await fetch("http://127.0.0.1:8000/api/bookblood/", {
+      const data = await response.json();
 
-      method: "POST",
-
-      headers: {
-        "Content-Type": "application/json",
-      },
-
-      body: JSON.stringify({
-        patient_name,
-        phone,
-        email,
-        blood_type,
-        units,
-        hospital,
-        booking_date,
-      }),
-
-    });
-
-
-    const data = await response.json();
-
-
-    if (data.status === "success") {
-
-      alert("Blood Booked Successfully!");
-      window.location.href = "/finddonor";
-
-    } else {
-
-      alert(data.message);
-
+      if (data.status === "success") {
+        alert("Blood Booked Successfully!");
+        window.location.href = "/finddonor";
+      } else {
+        alert(data.message || "Booking failed");
+      }
+    } catch (error) {
+      console.error("Booking error:", error);
+      alert("Unable to reach the server. Please verify your Django server is running on http://127.0.0.1:8000.");
     }
-
   };
 
 

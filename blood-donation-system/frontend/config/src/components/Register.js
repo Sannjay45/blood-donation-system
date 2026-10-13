@@ -11,34 +11,32 @@ function Register() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    const response = await fetch("http://127.0.0.1:8000/api/register/", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        full_name,
-        phone,
-        email,
-        password,
-      }),
-    });
+    try {
+      const response = await fetch("http://127.0.0.1:8000/api/register/", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          full_name,
+          phone,
+          email,
+          password,
+        }),
+      });
 
+      const data = await response.json();
 
-    const data = await response.json();
-
-
-    if (data.status === "success") {
-
-      alert("Registration Successful!");
-      window.location.href = "/login";
-
-    } else {
-
-      alert(data.message);
-
+      if (data.status === "success") {
+        alert("Registration Successful!");
+        window.location.href = "/login";
+      } else {
+        alert(data.message || "Registration failed");
+      }
+    } catch (error) {
+      console.error("Registration error:", error);
+      alert("Unable to reach the server. Please verify your Django server is running on http://127.0.0.1:8000.");
     }
-
   };
 
 
