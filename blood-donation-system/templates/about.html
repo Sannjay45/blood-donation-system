@@ -5,21 +5,87 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About Us | Red Stream</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 
 <body style="margin:0;font-family:Arial,Helvetica,sans-serif;background:#f5f7fa;">
 
     <!-- Header -->
-    <header style="background:#b30000;color:white;padding:20px;">
-        <div style="width:90%;margin:auto;display:flex;justify-content:space-between;align-items:center;">
-            <h1 style="margin:0;">🩸 Red Stream</h1>
+    <header class="header">
+        <div class="header-top">
+            <div class="container">
+                <ul class="contact-list">
+                    <li class="contact-item">
+                        <ion-icon name="mail-outline"></ion-icon>
+                        <a href="mailto:bloodstreamenquiries@gmail.com" class="contact-link">bloodstreamenquiries@gmail.com</a>
+                    </li>
+                    <li class="contact-item">
+                        <ion-icon name="call-outline"></ion-icon>
+                        <a href="tel:+918015189123" class="contact-link">+91-8015189123</a>
+                    </li>
+                </ul>
 
-            <nav>
-                <a href="{% url 'home' %}" style="color:white;text-decoration:none;margin:15px;">Home</a>
-                <a href="{% url 'about' %}" style="color:white;text-decoration:none;margin:15px;">About</a>
-                <a href="{% url 'register' %}" style="color:white;text-decoration:none;margin:15px;">Register</a>
-                <a href="{% url 'contact' %}" style="color:white;text-decoration:none;margin:15px;">Contact</a>
-            </nav>
+                <div style="display:flex;align-items:center;gap:20px;">
+                    <div class="hotline-pill">
+                        <span>⚡</span> 24/7 Rapid Blood Dispatch
+                    </div>
+                    <ul class="social-list">
+                        <li>
+                            <a href="https://www.facebook.com/share/1BWX5JNZpd/" class="social-link" target="_blank">
+                                <ion-icon name="logo-facebook"></ion-icon>Facebook
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.instagram.com/sannjay19_?igsh=OTZ2ZGNsdzRxaHk=" class="social-link" target="_blank">
+                                <ion-icon name="logo-instagram"></ion-icon>Instagram
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="header-bottom">
+            <div class="container">
+                <a href="{% url 'home' %}" class="brand-logo-custom">
+                    <div class="brand-drop-badge">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                        </svg>
+                    </div>
+                    <span class="brand-text-custom">Red<span>Stream</span></span>
+                </a>
+
+                <nav class="navbar-custom">
+                    <ul class="nav-menu-custom">
+                        <li><a href="{% url 'home' %}" class="nav-item-custom">Home</a></li>
+                        <li><a href="{% url 'home' %}#service" class="nav-item-custom">Find Donor</a></li>
+                        <li><a href="{% url 'about' %}" class="nav-item-custom">About Us</a></li>
+                        <li><a href="{% url 'blog' %}" class="nav-item-custom">Blog</a></li>
+                        <li><a href="{% url 'contact' %}" class="nav-item-custom">Contact</a></li>
+                    </ul>
+                </nav>
+
+                {% if request.session.user_id %}
+                <div class="nav-user-actions">
+                    <div class="user-profile-badge">
+                        <span class="avatar-icon">🩸</span>
+                        <span>Hi, {{ request.session.user_name }}</span>
+                    </div>
+                    <a href="{% url 'logout' %}" class="btn-logout-custom" title="Sign out of account">
+                        <span>Logout</span>
+                        <svg style="width:16px;height:16px;fill:currentColor;" viewBox="0 0 24 24">
+                            <path d="M16 13v-2H7V8l-5 4 5 4v-3z M20 3H10c-1.1 0-2 .9-2 2v4h2V5h10v14H10v-4H8v4c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/>
+                        </svg>
+                    </a>
+                </div>
+                {% else %}
+                <div class="nav-user-actions">
+                    <a href="{% url 'login' %}" style="padding:9px 18px;color:#0e254e;border:1.5px solid #cbd5e1;text-decoration:none;font-size:14px;font-weight:700;border-radius:9px;">Login</a>
+                    <a href="{% url 'register' %}" class="btn-logout-custom">Register</a>
+                </div>
+                {% endif %}
+            </div>
         </div>
     </header>
 
@@ -147,22 +213,6 @@
 
     </section>
 
-    <!-- CTA -->
-
-    <section style="padding:70px;text-align:center;background:white;">
-
-        <h1 style="color:#b30000;">Become a Hero Today</h1>
-
-        <p style="font-size:18px;color:#555;">
-            Register as a blood donor and help save someone's life.
-        </p>
-
-        <a href="{% url 'register' %}" style="display:inline-block;margin-top:25px;padding:15px 35px;background:#d90429;color:white;text-decoration:none;border-radius:8px;font-size:18px;">
-Register Now
-</a>
-
-    </section>
-
     <!-- Footer -->
 
     <footer style="background:#222;color:white;padding:30px;text-align:center;">
@@ -171,9 +221,9 @@ Register Now
 
         <p>Connecting Donors. Saving Lives.</p>
 
-        <p>Email : aegontargareyan@gmail.com</p>
+        <p>Email : bloodstreamenquiries@gmail.com</p>
 
-        <p>Phone : +91 9003089113/p>
+        <p>Phone : +91 8015189123</p>
 
         <p>© 2026 Red Stream. All Rights Reserved.</p>
 

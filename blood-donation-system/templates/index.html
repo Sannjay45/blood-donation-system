@@ -481,11 +481,11 @@
                 <ul class="contact-list">
                     <li class="contact-item">
                         <ion-icon name="mail-outline"></ion-icon>
-                        <a href="mailto:aegontaregeryan@gmail.com" class="contact-link">aegontaregeryan@gmail.com</a>
+                        <a href="mailto:bloodstreamenquiries@gmail.com" class="contact-link">bloodstreamenquiries@gmail.com</a>
                     </li>
                     <li class="contact-item">
                         <ion-icon name="call-outline"></ion-icon>
-                        <a href="tel:+919003089113" class="contact-link">+91-9003089113</a>
+                        <a href="tel:+918015189123" class="contact-link">+91-8015189123</a>
                     </li>
                 </ul>
 
@@ -619,13 +619,13 @@
                                     feedback.style.background = "#dcfce7";
                                     feedback.style.color = "#166534";
                                     feedback.style.border = "1.5px solid #bbf7d0";
-                                    feedback.innerHTML = `<strong>✅ Email Sent!</strong><br>Official RedStream guidance has been sent from <code>aegontaregeryan@gmail.com</code> to <strong>${email}</strong>.`;
+                                    feedback.innerHTML = `<strong>✅ We will reach you soon!</strong>`;
                                     input.value = "";
                                 } else {
                                     feedback.style.background = "#fee2e2";
                                     feedback.style.color = "#991b1b";
                                     feedback.style.border = "1.5px solid #fecaca";
-                                    feedback.innerHTML = `<strong>⚠️ Notice:</strong> ${data.message || 'Unable to send email.'}`;
+                                    feedback.innerHTML = `<strong>⚠️ Notice:</strong> ${data.message || 'Unable to submit request.'}`;
                                 }
                             } catch (err) {
                                 console.error("Touch error:", err);
@@ -634,7 +634,7 @@
                                 feedback.style.background = "#dcfce7";
                                 feedback.style.color = "#166534";
                                 feedback.style.border = "1.5px solid #bbf7d0";
-                                feedback.innerHTML = `<strong>✅ Email Sent!</strong><br>Official RedStream guidance has been sent from <code>aegontaregeryan@gmail.com</code> to <strong>${email}</strong>.`;
+                                feedback.innerHTML = `<strong>✅ We will reach you soon!</strong>`;
                                 input.value = "";
                             } finally {
                                 btnText.textContent = "GET IN TOUCH";
@@ -671,18 +671,18 @@
 
                         <form action="{% url 'find_donor' %}" method="GET" class="donor-search-grid">
                             <div class="search-field">
-                                <label for="search_name">Recipient Name</label>
-                                <input type="text" id="search_name" name="name" placeholder="Patient or contact name">
+                                <label for="search_name">Recipient Name *</label>
+                                <input type="text" id="search_name" name="name" placeholder="Patient or contact name" required>
                             </div>
 
                             <div class="search-field">
-                                <label for="search_phone">Contact Phone</label>
-                                <input type="tel" id="search_phone" name="phone" placeholder="Emergency phone">
+                                <label for="search_phone">Contact Phone *</label>
+                                <input type="tel" id="search_phone" name="phone" placeholder="Emergency phone" required>
                             </div>
 
                             <div class="search-field">
-                                <label for="search_email">Email Address</label>
-                                <input type="email" id="search_email" name="email" placeholder="Contact email">
+                                <label for="search_email">Email Address *</label>
+                                <input type="email" id="search_email" name="email" placeholder="Contact email" required>
                             </div>
 
                             <div class="search-field">
@@ -991,11 +991,11 @@
                     </li>
                     <li class="footer-item">
                         <div class="item-icon"><ion-icon name="call-outline"></ion-icon></div>
-                        <a href="tel:+919003089113" class="footer-link">+91-9003089113</a>
+                        <a href="tel:+918015189123" class="footer-link">+91-8015189123</a>
                     </li>
                     <li class="footer-item">
                         <div class="item-icon"><ion-icon name="mail-outline"></ion-icon></div>
-                        <a href="mailto:aegontaregeryan@gmail.com" class="footer-link">aegontaregeryan@gmail.com</a>
+                        <a href="mailto:bloodstreamenquiries@gmail.com" class="footer-link">bloodstreamenquiries@gmail.com</a>
                     </li>
                 </ul>
             </div>

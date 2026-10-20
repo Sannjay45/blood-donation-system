@@ -25,21 +25,15 @@ def login_required_session(view_func):
 def root_view(request):
     """
     Root landing page route ('/').
-    Matches React application behavior:
-    - If already logged in, proceeds directly to the home portal ('home/').
-    - If unauthenticated, directs user to the registration page ('register/').
+    Directs user directly to the login page ('login/').
     """
-    if request.session.get('user_id'):
-        return redirect('home')
-    return redirect('register')
+    return redirect('login')
 
 
 def register(request):
     """
     User registration view with full validation and duplicate checks.
     """
-    if request.session.get('user_id'):
-        return redirect('home')
 
     if request.method == "POST":
         full_name = request.POST.get('full_name', '').strip()
@@ -90,8 +84,6 @@ def login_view(request):
     """
     User login view with session persistence.
     """
-    if request.session.get('user_id'):
-        return redirect('home')
 
     if request.method == "POST":
         email = request.POST.get('email', '').strip()
@@ -166,12 +158,25 @@ def blog(request):
 
 @login_required_session
 def find_donor(request):
+    name = request.GET.get("name", "").strip()
+    phone = request.GET.get("phone", "").strip()
+    email = request.GET.get("email", "").strip()
     blood = request.GET.get("blood_type", "").strip()
-    donors = Donor.objects.filter(blood_type__iexact=blood) if blood else Donor.objects.none()
+
+    all_fields_provided = bool(name and phone and email and blood)
+
+    if all_fields_provided:
+        donors = Donor.objects.filter(blood_type__iexact=blood)
+    else:
+        donors = Donor.objects.none()
 
     return render(request, "donor_result.html", {
         "donors": donors,
-        "selected_blood": blood
+        "selected_blood": blood,
+        "name": name,
+        "phone": phone,
+        "email": email,
+        "all_fields_provided": all_fields_provided,
     })
 
 
@@ -245,7 +250,7 @@ Thank you for connecting with the RedStream Lifesaving Network!
 RedStream bridges the critical gap between voluntary blood donors, patients, and hospital ICU departments in real-time.
 
 Key Emergency Resources:
-• 24/7 Rapid Ambulance Hotline: 108 / +91-9003089113
+• 24/7 Rapid Ambulance Hotline: 108 / +91-8015189123
 • Instant Blood Donor Search: Find compatible donors across A+, A-, B+, B-, AB+, AB-, O+, and O- groups
 • Pre-Book Blood: Schedule required blood units for planned medical procedures
 • Location: Sri Ramachandra Medical College, Chennai, Tamil Nadu
@@ -254,7 +259,7 @@ Key Emergency Resources:
 
 Best regards,
 The RedStream Emergency Coordination Team
-help@redstream.org | aegontaregeryan@gmail.com
+help@redstream.org | bloodstreamenquiries@gmail.com
 """
 
         html_content = f"""
@@ -291,7 +296,7 @@ help@redstream.org | aegontaregeryan@gmail.com
 
     <h3 style="color:#0f172a;margin-top:20px;">🚨 Key Emergency Services Available:</h3>
     <ul style="padding-left:20px;color:#475569;">
-      <li><strong>24/7 Rapid Ambulance Hotline:</strong> Call <strong>108</strong> or <strong>+91-9003089113</strong></li>
+      <li><strong>24/7 Rapid Ambulance Hotline:</strong> Call <strong>108</strong> or <strong>+91-8015189123</strong></li>
       <li><strong>Instant Donor Matching:</strong> Find active donors across A+, A-, B+, B-, AB+, AB-, O+, and O- groups</li>
       <li><strong>Pre-Book Blood:</strong> Schedule reserved units in advance for planned surgeries</li>
       <li><strong>Network Hospitals:</strong> Sri Ramachandra, Saveetha, SRM Global & Govt General Hospitals</li>
@@ -307,14 +312,14 @@ help@redstream.org | aegontaregeryan@gmail.com
   </div>
   <div class="footer">
     <p style="margin:0 0 6px;">RedStream Blood Donation Network • Sri Ramachandra Medical College, Chennai, India</p>
-    <p style="margin:0;">24/7 Helpline: +91-9003089113 | help@redstream.org</p>
+    <p style="margin:0;">24/7 Helpline: +91-8015189123 | help@redstream.org</p>
   </div>
 </div>
 </body>
 </html>
 """
 
-        admin_email = getattr(settings, 'EMAIL_HOST_USER', 'aegontaregeryan@gmail.com')
+        admin_email = getattr(settings, 'EMAIL_HOST_USER', 'bloodstreamenquiries@gmail.com')
         from_email_str = getattr(settings, 'DEFAULT_FROM_EMAIL', f'RedStream Lifesaving Network <{admin_email}>')
 
         email_sent = False
@@ -373,7 +378,7 @@ help@redstream.org | aegontaregeryan@gmail.com
 
         return JsonResponse({
             "status": "success",
-            "message": f"Official RedStream guidance dispatched from {admin_email} to {email}!",
+            "message": "We will reach you soon!",
             "from_email": admin_email,
             "to_email": email,
             "live_sent": email_sent
